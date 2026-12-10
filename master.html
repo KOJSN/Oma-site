@@ -71,12 +71,12 @@
 .navbtn.on .nbadge.yellow{background:#fff;color:#8a6a00}
 @keyframes bnavy{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.65)}50%{box-shadow:0 0 0 5px rgba(255,214,10,0)}}
 @keyframes bnav{0%,100%{box-shadow:0 0 0 0 rgba(224,53,47,.55)}50%{box-shadow:0 0 0 5px rgba(224,53,47,0)}}
-.brainstage{--b-pink:#ff5f96;--b-amber:#ffd60a;--b-violet:#8b5cf6;--b-money:#34d27b;--b-grey:#8f93a8;--b-sub:#cfc4da;
+.brainstage{--b-pink:#ff5f96;--b-amber:#ffd60a;--b-violet:#8b5cf6;--b-money:#34d27b;--b-grey:#8f93a8;--b-sky:#2bb3e8;--b-sub:#cfc4da;
   position:relative;height:min(70vh,660px);min-height:420px;border-radius:18px;
   overflow:hidden;border:1px solid var(--line);
   background:radial-gradient(120% 90% at 50% 38%,#2b1736 0%,#150d1d 55%,#09060d 100%);
   touch-action:none}
-.brainstage.lt{--b-pink:#f0518d;--b-amber:#e3a008;--b-violet:#7c4ae0;--b-money:#1f9d57;--b-grey:#7b8098;--b-sub:#6b5f78;
+.brainstage.lt{--b-pink:#f0518d;--b-amber:#e3a008;--b-violet:#7c4ae0;--b-money:#1f9d57;--b-grey:#7b8098;--b-sky:#0b8ec7;--b-sub:#6b5f78;
   background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f9eff5 55%,#efe2ec 100%)}
 #brainCanvas{position:absolute;inset:0}
 #brainCanvas canvas{display:block;outline:none}
@@ -141,7 +141,7 @@
   text-transform:uppercase;color:#cfc4da}
 .bpanel .bst{margin:8px 0 2px;font-size:13.5px;font-weight:700;display:flex;gap:7px;align-items:flex-start}
 .bpanel .bst i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none}
-.bpanel .ok i{background:var(--b-pink)}.bpanel .warn i{background:var(--b-amber)}
+.bpanel .pg i{background:var(--b-sky)}.bpanel .ok i{background:var(--b-pink)}.bpanel .warn i{background:var(--b-amber)}
 .bpanel .bad i{background:#ff3b30}.bpanel .none i,.bpanel .off i{background:var(--b-grey)}
 .bpanel .bad{color:#ff9a92}.bpanel .warn{color:#ffe566}
 .bpanel p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#d9cfe4}
@@ -160,7 +160,7 @@
 .brow:last-child{border-bottom:0}
 .brow .sd{width:10px;height:10px;border-radius:50%;flex:none;background:var(--pink)}
 .brow .sd.warn{background:#ffd60a}.brow .sd.bad{background:#ff3b30}.brow .sd.none,.brow .sd.off{background:#9aa0b4}
-.brow .sd.people{background:#8b5cf6}.brow .sd.money{background:#2bb673}
+.brow .sd.pg{background:#2bb3e8}.brow .sd.people{background:#8b5cf6}.brow .sd.money{background:#2bb673}
 .bgrow .nl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
 .bgrow .nl:last-child{border-bottom:0}
 .bgrow .nl i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px;background:var(--pink)}
@@ -771,6 +771,7 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
                 <span><i style="background:var(--b-violet)"></i>People</span>
                 <span><i style="background:var(--b-money)"></i>Money</span>
                 <span><i style="background:var(--b-grey)"></i>Work waiting</span>
+                <span><i style="background:var(--b-sky)"></i>Master pages</span>
               </div>
               <div class="bpanel" id="brainPanel" hidden></div>
             </div>
@@ -3831,10 +3832,10 @@ const BRAIN_LOGO = (() => {
 /* Dot and line colours for the dark stage and the light one. brainPal() picks by BRAIN.light, so a
    colour accessor handed to the graph once keeps working after the theme flips (it is re-applied). */
 const BRAIN_PAL = {
-  dark:  { core: "#ffffff", pink: BRAIN_PINK, amber: BRAIN_AMBER, violet: "#8b5cf6", money: "#34d27b", grey: "#8f93a8",
+  dark:  { core: "#ffffff", pink: BRAIN_PINK, amber: BRAIN_AMBER, violet: "#8b5cf6", money: "#34d27b", grey: "#8f93a8", sky: "#2bb3e8",
            linkAmber: "rgba(255,214,10,.8)", linkOn: "rgba(255,255,255,.9)", linkOff: "rgba(255,255,255,.05)",
            linkHub: "rgba(255,255,255,.13)", linkFlow: "rgba(255,255,255,.32)" },
-  light: { core: "#2a1d35", pink: "#f0518d", amber: "#e3a008", violet: "#7c4ae0", money: "#1f9d57", grey: "#7b8098",
+  light: { core: "#2a1d35", pink: "#f0518d", amber: "#e3a008", violet: "#7c4ae0", money: "#1f9d57", grey: "#7b8098", sky: "#0b8ec7",
            linkAmber: "rgba(214,150,0,.85)", linkOn: "rgba(42,29,53,.85)", linkOff: "rgba(42,29,53,.06)",
            linkHub: "rgba(42,29,53,.16)", linkFlow: "rgba(42,29,53,.34)" },
 };
@@ -3844,6 +3845,7 @@ const BRAIN_GROUPS = {
   people: { name: "People",       col: "#8b5cf6" },
   money:  { name: "Money",        col: "#34d27b" },
   work:   { name: "Work waiting", col: "#8f93a8" },
+  page:   { name: "Master pages", col: "#2bb3e8" },
 };
 const BRAIN_LIB = "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.0/dist/3d-force-graph.min.js";
 const BRAIN_SRI = "sha384-Y7bC2PBKu8ujxtvo5+Z61OeGdSVRzFsYWBK4i5dnL/U6aFDTodk61qOUkTfInaxS";
@@ -3851,7 +3853,7 @@ const BRAIN_SRI = "sha384-Y7bC2PBKu8ujxtvo5+Z61OeGdSVRzFsYWBK4i5dnL/U6aFDTodk61q
 /* id, group, name, the page its tap panel offers to open (null for none), what it is. */
 const BRAIN_NODES = [
   { id: "oma", g: "hub", core: 1, name: "Oma", page: "dashboard",
-    desc: "Everything Oma is, in one picture. Pink dots are the working parts (they turn amber when something needs a look and red when something is damaged). Violet dots are people, green dots are money, grey dots are work waiting for you." },
+    desc: "Everything Oma is, in one picture. Pink dots are the working parts (they turn amber when something needs a look and red when something is damaged). Violet dots are people, green dots are money, grey dots are work waiting for you. Light-blue hubs are the pages of this dashboard (Users, Tech services, Bookings, Finances and the rest), each with a dot for everything that page shows." },
   { id: "c_part", g: "part", hub: 1, name: "Parts of Oma",
     desc: "The things that have to keep working: the database, bookings, payments, escrow, payouts, alerts, care chat, sign-in, ID checks, the website, the four apps, and the newer features (calls, salon accounts, bans, profile pictures, reminders, same-day booking and the no-show rules)." },
   { id: "c_people", g: "people", hub: 1, name: "People",
@@ -3937,6 +3939,92 @@ const BRAIN_NODES = [
   { id: "w_alerts", g: "work", name: "Stuck notifications", page: "dashboard", desc: "Notifications still queued or that gave up." },
 ];
 
+/* ── The master pages (11 Dec 2026) ─────────────────────────────────────────
+   Kamsy: "i need this be more complex, let it also have the master features so i should monitor
+   everything from tech services to users available, i mean everything", and "let the arrangement
+   look full and not scanty". Every page in the sidebar now has a hub of its own (light blue), tied
+   to Oma, with a dot for each thing that page shows; each dot is live (the numbers the dashboard
+   already loads, plus a few more reads the page makes about once a minute while this tab is
+   open: see brainExtra). Colours: light blue = fine, amber = needs a look, red = damaged, grey = could not
+   be read (the query behind it has not been run, or the database is offline). No new SQL. */
+const BRAIN_PAGES = [
+  ["h_users", "Users page", "users", "Everyone who has signed up, who opened Oma today, who is banned or deleted. The dots here are the Users page’s own numbers.", [
+    ["u_avail", "Available accounts", "People whose account still works: not deleted and not banned. Needs the Supabase query “Available users”."],
+    ["u_today", "Signed in today", "People who opened Oma at least once today (a Nigerian day). Needs “Visits count”."],
+    ["u_visits", "Visits, last 7 days", "How many times Oma was opened in the last 7 days, and how many people have ever been counted."],
+    ["u_globe", "On the globe", "People whose location Oma knows, so they show on the globe. Oma never asks for location; it only records it when somebody allowed it already."],
+    ["u_awaiting", "Techs awaiting ID", "Nail techs who signed up but have not passed the ID check yet."],
+    ["u_banned", "Banned accounts", "Accounts that are banned right now."],
+    ["u_deleted", "Deleted accounts", "Accounts people deleted. Their past bookings stay as records."]]],
+  ["h_services", "Tech services", "control", "What nail techs have listed: their services, whether they are visible, where they work. This is the Control page (a tech’s listing and ID check). Counted from the newest 100 listings.", [
+    ["s_live", "Services live", "All the services nail techs have switched on, counted across the newest 100 listings. Needs the Supabase query “Listing owners”."],
+    ["s_none", "Listed, no services", "Techs who are listed but have no service a customer could book. Amber when there is any."],
+    ["s_unlisted", "Not listed yet", "Techs who signed up but are not showing to customers yet."],
+    ["s_salon", "Salons and home visits", "How many listings run from a salon and how many travel to the client’s home."],
+    ["s_top", "Busiest areas", "Where the listings are, by state: the top three."],
+    ["s_newest", "Newest listing", "The most recent nail tech to list, and when."],
+    ["s_kyc", "Listings not ID-verified", "Listings whose owner has not passed the ID check. Customers see these without the verified mark."]]],
+  ["h_bookings", "Bookings page", "bookings", "Every booking, with its status and chat. The dots count the newest 100 on that page; the first three come from the dashboard totals.", [
+    ["b_week", "Booked this week", "Bookings made in the last 7 days."],
+    ["b_all", "Booked ever", "Every booking ever made."],
+    ["b_home", "At a client’s home", "Bookings where the nail tech travels to the client."],
+    ["b_paid", "In escrow", "Paid and waiting for the appointment to be scanned, among the newest 100 bookings."],
+    ["b_released", "Released", "Paid out to the nail tech, among the newest 100."],
+    ["b_refunded", "Refunded", "Money returned to the client, among the newest 100."],
+    ["b_disputed", "Disputed", "Bookings in dispute. Red when there is any: the money is stuck until someone decides."],
+    ["b_latest", "Newest booking", "The most recent booking made, and how long ago."]]],
+  ["h_finances", "Finances page", "finances", "The three automatic-money switches, no-show cases, refunds and withdrawals waiting for you.", [
+    ["f_auto_payouts", "Automatic withdrawals", "Switch: when on, a nail tech’s withdrawal is sent by itself 24 hours after her scan. Off: you send each one by hand."],
+    ["f_auto_refunds", "Automatic refunds", "Switch: when on, an approved refund is sent by itself. Off: you pay each one by hand."],
+    ["f_auto_rules", "No-show rules decide", "Switch: when on, clear no-show cases are decided straight away. Off: the rules only suggest and you approve each case."],
+    ["f_rulings", "No-show cases open", "Appointments where someone did not turn up and the rules want you to decide. Amber when any are open."],
+    ["f_refunds", "Refunds to pay", "Refunds approved and waiting to be sent to the client. Amber when any are waiting."],
+    ["f_withdrawals", "Withdrawals waiting", "Nail techs who asked for their money and have not been paid yet. Amber when any are waiting."]]],
+  ["h_care", "Customer care page", "care", "Chats customers and techs start with Oma’s care team.", [
+    ["ca_waiting", "Chats waiting for a reply", "Care chats with a message nobody on your side has read yet. Amber when any are waiting."],
+    ["ca_all", "Care chats", "Care chats the page has loaded (the newest 80)."]]],
+  ["h_messages", "Messages page", "messages", "The private groups for each department (care, damage control, HR, and so on).", [
+    ["ms_unread", "Unread department messages", "Messages in department groups that nobody on your side has opened. Amber when any are unread."],
+    ["ms_groups", "Department groups", "How many department groups exist, and how many unread messages each has."]]],
+  ["h_mischief", "Mischief page", "mischief", "Reports people filed about each other, reported inspo pictures and bans.", [
+    ["mi_reports", "Reports filed", "Reports one person made about another. Amber when some have not been reviewed yet."],
+    ["mi_new", "Reports this week", "Reports filed in the last 7 days."],
+    ["mi_inspo", "Reported inspo pictures", "Inspo pictures that people reported and that are still up. Amber when any are waiting for a look."],
+    ["mi_bans", "Bans in force", "Email addresses and names that are banned right now."]]],
+  ["h_reports", "Reports page", "reports", "The last 30 days in numbers: bookings, money paid in and what Oma earned.", [
+    ["r_bookings", "Bookings, 30 days", "Bookings made in the last 30 days."],
+    ["r_paid", "Paid in, 30 days", "Money paid into escrow in the last 30 days."],
+    ["r_oma", "Oma earned, 30 days", "What Oma kept in the last 30 days."],
+    ["r_today", "Today so far", "Bookings and money paid in today."]]],
+  ["h_team", "Team page", "team", "The people who can sign in to the admin pages, and the requests from HR.", [
+    ["t_staff", "Admins on the team", "Admin accounts that are switched on."],
+    ["t_off", "Switched-off admins", "Admin accounts that exist but are switched off."],
+    ["t_recent", "Last admin sign-in", "When someone on the team last opened an admin page."],
+    ["t_hr", "HR requests waiting", "Requests from HR that need you to approve or decline. Amber when any are waiting."]]],
+];
+BRAIN_PAGES.forEach(([id, name, page, desc, leaves]) => {
+  BRAIN_NODES.push({ id, g: "page", hub: 1, name, page, desc });
+  leaves.forEach(([lid, lname, ldesc]) => BRAIN_NODES.push({ id: lid, g: "page", name: lname, page, desc: ldesc, parent: id }));
+});
+/* How the new dots touch the old ones, so the picture is one web and not nine islands. */
+const BRAIN_PAGE_FLOWS = [
+  ["u_avail", "p_customers"], ["u_avail", "signin"], ["u_today", "signin"], ["u_visits", "website"], ["u_globe", "p_customers"], ["u_globe", "database"],
+  ["u_awaiting", "idchecks"], ["u_awaiting", "p_techs"], ["u_banned", "bans"], ["u_deleted", "signin"], ["h_users", "p_new"], ["h_users", "bans"],
+  ["s_live", "p_techs"], ["s_none", "p_techs"], ["s_unlisted", "p_techs"], ["s_salon", "business"], ["s_salon", "p_home"], ["s_top", "p_mobile"],
+  ["s_newest", "p_new"], ["s_kyc", "idchecks"], ["s_kyc", "p_verified"], ["h_services", "p_techs"], ["h_services", "afterhours"],
+  ["b_week", "bookings"], ["b_all", "bookings"], ["b_home", "p_home"], ["b_paid", "escrow"], ["b_released", "payouts"], ["b_refunded", "m_refunded"],
+  ["b_disputed", "w_disputes"], ["b_disputed", "escrow"], ["b_latest", "bookings"], ["h_bookings", "bookings"], ["h_bookings", "sameday"],
+  ["f_auto_payouts", "payouts"], ["f_auto_refunds", "m_refunded"], ["f_auto_rules", "noshow"], ["f_rulings", "noshow"], ["f_refunds", "escrow"],
+  ["f_withdrawals", "w_payouts"], ["f_withdrawals", "payouts"], ["h_finances", "escrow"], ["h_finances", "m_escrow"],
+  ["ca_waiting", "chat"], ["ca_all", "chat"], ["h_care", "chat"], ["h_care", "team"],
+  ["ms_unread", "messages"], ["ms_groups", "messages"], ["h_messages", "messages"], ["h_messages", "team"],
+  ["mi_reports", "bans"], ["mi_inspo", "inspo"], ["mi_bans", "bans"], ["h_mischief", "bans"], ["h_mischief", "inspo"],
+  ["r_bookings", "bookings"], ["r_paid", "m_paid"], ["r_oma", "m_oma"], ["r_today", "payments"], ["h_reports", "m_paid"],
+  ["t_staff", "team"], ["t_off", "team"], ["t_recent", "signin"], ["t_hr", "team"], ["h_team", "team"], ["h_team", "messages"],
+  ["h_users", "h_services"], ["h_services", "h_bookings"], ["h_bookings", "h_finances"], ["h_finances", "h_reports"], ["h_care", "h_messages"],
+  ["h_messages", "h_team"], ["h_mischief", "h_users"], ["h_reports", "h_users"], ["h_care", "h_mischief"],
+];
+
 /* What touches what. "hub" lines tie each cluster to its centre; "flow" lines
    are the real connections (money moving, who uses what, what tells whom). */
 const BRAIN_FLOWS = [
@@ -3968,7 +4056,7 @@ const BRAIN_FLOWS = [
 ];
 
 const BRAIN = {
-  nodes: BRAIN_NODES.map((n) => Object.assign({ st: "none", line: "", facts: [], val: n.core ? 18 : n.hub ? 9 : n.g === "part" ? 5 : 3.5 }, n)),
+  nodes: BRAIN_NODES.map((n) => Object.assign({ st: "none", line: "", facts: [], val: n.core ? 18 : n.hub ? (n.g === "page" ? 11 : 9) : n.g === "part" ? 5 : n.g === "page" ? 4.6 : 3.5 }, n)),
   links: [], byId: {}, nbr: {}, D: null, stores: null, storesAt: 0,
   g: null, els: {}, sel: null, raf: 0, touched: false, spin: true, libFail: false, light: null,
   dbLast: null,   // what the Database dot said the last time the database answered (see brainDbSave)
@@ -3979,9 +4067,10 @@ BRAIN.nodes.forEach((n) => { BRAIN.byId[n.id] = n; BRAIN.nbr[n.id] = []; });
   BRAIN.nodes.forEach((n) => {
     if (n.id === "oma") return;
     if (n.hub) add("oma", n.id, "hub");
-    else add("c_" + n.g, n.id, "hub");
+    else add(n.parent || "c_" + n.g, n.id, "hub");
   });
   BRAIN_FLOWS.forEach(([a, b]) => add(a, b, "flow"));
+  BRAIN_PAGE_FLOWS.forEach(([a, b]) => add(a, b, "flow"));
 })();
 
 const brainReduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -4133,6 +4222,156 @@ function brainCompute(D) {
   work("w_expired", n0(t.expired_unpaid), "expired unpaid");
   work("w_alerts", gu + uq, "notifications stuck", [f("Gave up", num(gu)), f("Still queued", num(uq))]);
 
+
+  // ── The master pages (11 Dec 2026): one hub per page in the sidebar, each dot a live number. ─────────────
+  // Some come from what the dashboard already loaded (D.o overview, D.ls listings, D.vi visits, D.av available accounts,
+  // D.fk people/globe, D.po withdrawals, D.se the 30-day chart); the rest from brainExtra (BRAIN.X), about once a minute while this tab is open.
+  {
+    const X = D.x || BRAIN.X || null;
+    const V = D.vi || null, AV = D.av || null, FK = D.fk || null, PO = Array.isArray(D.po) ? D.po : null, SE = Array.isArray(D.se) ? D.se : null;
+    const LS = Array.isArray(D.ls) ? D.ls : null;
+    const pg = (id, s, line, facts) => put(id, down ? "none" : s, down ? blind : line, down ? [] : facts);
+    const miss = (what) => (X ? "Not loaded" + (what ? ": " + what : "") : "Loading…");
+    const plural = (n, one, many) => num(n) + " " + (Number(n) === 1 ? one : many);
+
+    // Users
+    pg("u_avail", AV ? "info" : "none", AV ? num(AV.available) + " available" : "Not loaded: run “Available users” in Supabase",
+      AV ? [f("Available", num(AV.available)), f("New this week", num(AV.new_7d)), f("Deleted", num(AV.deleted)), f("Banned", num(AV.banned)),
+            f("Signed up in all", num(n0(AV.available) + n0(AV.deleted) + n0(AV.banned)))] : []);
+    pg("u_today", V ? "info" : "none", V ? plural(V.people_today, "person", "people") + " opened Oma today" : "Not loaded: run “Visits count” in Supabase",
+      V ? [f("People today", num(V.people_today)), f("Visits today", num(V.today))] : []);
+    pg("u_visits", V ? "info" : "none", V ? num(V.last7) + " visits in 7 days" : "Not loaded: run “Visits count” in Supabase",
+      V ? [f("Last 7 days", num(V.last7)), f("Ever", num(V.total)), f("People counted so far", num(V.people_seen))] : []);
+    const loc = FK ? n0(FK.located) : 0, liv = FK ? n0(FK.live) : 0;
+    pg("u_globe", FK ? "info" : "none", FK ? num(loc) + " of " + num(liv) + " on the globe" : "Not loaded: run people.sql in Supabase",
+      FK ? [f("On the globe", num(loc)), f("Signed up", num(liv)), f("No location", num(Math.max(0, liv - loc)))] : []);
+    pg("u_awaiting", "info", num(P.awaiting_kyc) + " awaiting ID", [f("Awaiting ID", num(P.awaiting_kyc)), f("Techs verified", num(P.verified))]);
+    const BA = X && X.ban && Array.isArray(X.ban.active) ? X.ban : null;
+    pg("u_banned", AV ? "info" : "none", AV ? plural(AV.banned, "account", "accounts") + " banned" : "Not loaded: run “Available users” in Supabase",
+      AV ? [f("Banned accounts", num(AV.banned)), BA ? f("Bans in force", num(BA.active.length)) : null] : []);
+    pg("u_deleted", AV ? "info" : "none", AV ? plural(AV.deleted, "account", "accounts") + " deleted" : "Not loaded: run “Available users” in Supabase",
+      AV ? [f("Deleted", num(AV.deleted))] : []);
+
+    // Tech services (the Control page)
+    const sv = (x) => n0(x && x.services);
+    const nSvc = LS ? LS.reduce((a, x) => a + sv(x), 0) : 0;
+    pg("s_live", LS ? "info" : "none", LS ? num(nSvc) + " services across " + plural(LS.filter((x) => sv(x) > 0).length, "tech", "techs")
+        : "Not loaded: run “Listing owners” in Supabase",
+      LS ? [f("Services live", num(nSvc)), f("Techs with a service", num(LS.filter((x) => sv(x) > 0).length)), f("Listings counted", num(LS.length) + " (the newest 100)"),
+            LS.length ? f("Average per tech", (nSvc / LS.length).toFixed(1)) : null] : []);
+    const noSvc = P.no_services != null ? n0(P.no_services) : LS ? LS.filter((x) => x.listed && !sv(x)).length : null;
+    pg("s_none", noSvc === null ? "none" : noSvc ? "warn" : "ok", noSvc === null ? "Not loaded" : noSvc ? plural(noSvc, "tech", "techs") + " listed with no services" : "Every listed tech has a service",
+      noSvc === null ? [] : [f("Listed with no services", num(noSvc)), f("Listed", num(P.listed))]);
+    const unl = Math.max(0, n0(P.techs) - n0(P.listed));
+    pg("s_unlisted", "info", num(unl) + " not listed yet", [f("Signed up", num(P.techs)), f("Listed", num(P.listed)), f("Not listed", num(unl))]);
+    pg("s_salon", LS ? "info" : "none", LS ? num(LS.filter((x) => x.has_salon).length) + " salons · " + num(LS.filter((x) => x.home_service).length) + " home visits" : "Not loaded: run “Listing owners” in Supabase",
+      LS ? [f("Run from a salon", num(LS.filter((x) => x.has_salon).length)), f("Visit clients at home", num(LS.filter((x) => x.home_service).length)), f("Listings counted", num(LS.length))] : []);
+    const areas = {};
+    (LS || []).forEach((x) => { const k = String(x.state || x.area || "").trim(); if (k) areas[k] = (areas[k] || 0) + 1; });
+    const top = Object.keys(areas).sort((a, b) => areas[b] - areas[a]).slice(0, 3);
+    pg("s_top", LS ? "info" : "none", LS ? (top.length ? top.map((k) => k + " " + areas[k]).join(" · ") : "No areas yet") : "Not loaded: run “Listing owners” in Supabase",
+      LS ? top.map((k, i) => f("No. " + (i + 1), k + " (" + areas[k] + ")")) : []);
+    const nw = LS && LS[0];
+    pg("s_newest", LS ? "info" : "none", nw ? (nw.name || "A new listing") + " · " + ago(nw.created_at) : LS ? "No listings yet" : "Not loaded: run “Listing owners” in Supabase",
+      nw ? [f("Name", nw.name || "—"), f("Listed", nw.listed ? "yes" : "not yet"), f("Services", num(sv(nw))), f("Joined", ago(nw.created_at))] : []);
+    const unver = LS ? LS.filter((x) => x.kyc !== "verified") : null;
+    pg("s_kyc", unver ? "info" : "none", unver ? num(unver.length) + " of " + num(LS.length) + " not ID-verified" : "Not loaded: run “Listing owners” in Supabase",
+      unver ? [f("Not verified", num(unver.length)), f("Verified", num(LS.length - unver.length))] : []);
+
+    // Bookings
+    const BK = X && X.bk && Array.isArray(X.bk.bookings) ? X.bk : null, bks = BK ? BK.bookings : [];
+    const cnt = (s) => bks.filter((b) => b.status === s).length;
+    pg("b_week", "info", num(B.week) + " this week", [f("This week", num(B.week)), f("Ever", num(B.all))]);
+    pg("b_all", "info", num(B.all) + " ever", [f("Ever", num(B.all)), f("At a client’s home", num(B.at_home))]);
+    pg("b_home", "info", num(B.at_home) + " at a client’s home", [f("At home", num(B.at_home)), f("Ever", num(B.all))]);
+    const bkLine = (s, words) => BK ? num(cnt(s)) + " " + words + " (newest " + num(bks.length) + ")" : miss("bookings list");
+    pg("b_paid", BK ? "info" : "none", bkLine("paid", "in escrow"), BK ? [f("In escrow", num(cnt("paid"))), f("Bookings counted", num(bks.length)), f("All bookings", num(BK.total))] : []);
+    pg("b_released", BK ? "info" : "none", bkLine("released", "released"), BK ? [f("Released", num(cnt("released"))), f("Bookings counted", num(bks.length))] : []);
+    pg("b_refunded", BK ? "info" : "none", bkLine("refunded", "refunded"), BK ? [f("Refunded", num(cnt("refunded"))), f("Bookings counted", num(bks.length))] : []);
+    pg("b_disputed", disp ? "bad" : "ok", disp ? plural(disp, "booking", "bookings") + " in dispute: money stuck in escrow" : "No disputes", [f("Disputed", num(disp))]);
+    const nb0 = bks[0];
+    pg("b_latest", BK ? "info" : "none", nb0 ? ago(nb0.created_at) + " · " + (nb0.tech || "a tech") : BK ? "No bookings yet" : miss("bookings list"),
+      nb0 ? [f("Customer", nb0.customer || "—"), f("Tech", nb0.tech || "—"), f("Amount", naira(nb0.total_kobo)), f("Status", nb0.status || "—")] : []);
+
+    // Finances
+    const SW = X && X.sw && Array.isArray(X.sw.switches) ? X.sw.switches : null;
+    const swDot = (id, name, onWords, offWords) => {
+      const row = SW ? SW.find((s) => s.name === name) : null;
+      pg(id, row ? "info" : "none", row ? (row.is_on ? "ON · " + onWords : "Off · " + offWords) : miss("run “Refund rules” in Supabase"),
+        row ? [f("Switch", row.is_on ? "On" : "Off")] : []);
+    };
+    swDot("f_auto_payouts", "auto_payouts", "withdrawals are sent by themselves", "you send each one by hand");
+    swDot("f_auto_refunds", "auto_refunds", "approved refunds are sent by themselves", "you pay each one by hand");
+    swDot("f_auto_rules", "auto_rules", "clear no-show cases are decided at once", "the rules only suggest");
+    const RU = X && Array.isArray(X.rul) ? X.rul : null;
+    pg("f_rulings", RU ? (RU.length ? "warn" : "ok") : "none", RU ? (RU.length ? plural(RU.length, "case", "cases") + " waiting for you" : "No cases open") : miss("run “Refund rules” in Supabase"),
+      RU ? [f("Open cases", num(RU.length))] : []);
+    const RF = X && Array.isArray(X.ref) ? X.ref : null;
+    pg("f_refunds", RF ? (RF.length ? "warn" : "ok") : "none", RF ? (RF.length ? plural(RF.length, "refund", "refunds") + " to pay · " + naira(RF.reduce((a, r) => a + n0(r.amount_kobo), 0)) : "No refunds waiting") : miss("run “Refund held for admin” in Supabase"),
+      RF ? [f("Refunds waiting", num(RF.length)), f("Worth", naira(RF.reduce((a, r) => a + n0(r.amount_kobo), 0))), f("With no refund account yet", num(RF.filter((r) => !r.account_number).length))] : []);
+    const WD = PO ? PO.concat(X && Array.isArray(X.pay2) ? X.pay2 : []) : null;
+    pg("f_withdrawals", WD ? (WD.length ? "warn" : "ok") : "none", WD ? (WD.length ? plural(WD.length, "withdrawal", "withdrawals") + " waiting · " + naira(WD.reduce((a, p) => a + n0(p.amount_kobo), 0)) : "No withdrawals waiting") : miss("run payout-bank.sql in Supabase"),
+      WD ? [f("Waiting", num(WD.length)), f("Worth", naira(WD.reduce((a, p) => a + n0(p.amount_kobo), 0))), f("Needing you", num(WD.filter((p) => p.hold_reason).length))] : []);
+
+    // Customer care and messages
+    if (care === null) { pg("ca_waiting", "none", "Loading…", []); pg("ca_all", "none", "Loading…", []); }
+    else if (care === -1) { pg("ca_waiting", "none", "Customer care is not switched on yet.", []); pg("ca_all", "none", "Customer care is not switched on yet.", []); }
+    else {
+      pg("ca_waiting", care ? "warn" : "ok", care ? plural(care, "chat", "chats") + " waiting for a reply" : "Every chat answered", [f("Waiting for a reply", num(care))]);
+      let all = 0; try { all = careRows.length; } catch (e) { /* care code not reached yet */ }
+      pg("ca_all", "info", num(all) + " chats loaded", [f("Chats loaded", num(all)), f("Waiting for a reply", num(care))]);
+    }
+    const GR = X && Array.isArray(X.grp) ? X.grp : null, unread = GR ? GR.reduce((a, g) => a + n0(g.unread), 0) : 0;
+    pg("ms_unread", GR ? (unread ? "warn" : "ok") : "none", GR ? (unread ? plural(unread, "message", "messages") + " unread" : "Nothing unread") : miss("run “Department messages” in Supabase"),
+      GR ? [f("Unread", num(unread))] : []);
+    pg("ms_groups", GR ? "info" : "none", GR ? plural(GR.length, "group", "groups") : miss("run “Department messages” in Supabase"),
+      GR ? GR.map((g) => f(g.label || g.dept, n0(g.unread) ? num(g.unread) + " unread" : "all read")) : []);
+
+    // Mischief
+    const RP = X && X.rep && Array.isArray(X.rep.reports) ? X.rep.reports : null;
+    const unrev = RP ? RP.filter((r) => !r.reviewed_at).length : 0;
+    pg("mi_reports", RP ? (unrev ? "warn" : "info") : "none", RP ? (unrev ? num(unrev) + " not reviewed · " : "") + num(RP.length) + " filed" : miss("run admin-mischief.sql in Supabase"),
+      RP ? [f("Filed (newest 200)", num(RP.length)), f("Not reviewed yet", num(unrev))] : []);
+    const wk = Date.now() - 7 * 864e5;
+    pg("mi_new", RP ? "info" : "none", RP ? plural(RP.filter((r) => new Date(r.created_at).getTime() > wk).length, "report", "reports") + " this week" : miss("run admin-mischief.sql in Supabase"),
+      RP ? [f("This week", num(RP.filter((r) => new Date(r.created_at).getTime() > wk).length))] : []);
+    const IN = X && Array.isArray(X.insp) ? X.insp.filter((r) => !r.gone) : null;
+    pg("mi_inspo", IN ? (IN.length ? "warn" : "ok") : "none", IN ? (IN.length ? plural(IN.length, "picture", "pictures") + " reported and still up" : "No reported pictures") : miss("run “Inspo cleanup and reports” in Supabase"),
+      IN ? [f("Reported and still up", num(IN.length))] : []);
+    pg("mi_bans", BA ? "info" : "none", BA ? plural(BA.active.length, "ban", "bans") + " in force" : miss("run “Ban users” in Supabase"),
+      BA ? [f("In force", num(BA.active.length)), f("Lifted lately", num((BA.lifted || []).length))] : []);
+
+    // Reports (the last 30 days)
+    const s30 = (k) => SE.reduce((a, r) => a + n0(r[k]), 0);
+    const last = SE && SE.length ? SE[SE.length - 1] : null;
+    pg("r_bookings", SE ? "info" : "none", SE ? num(s30("bookings")) + " in 30 days" : "Not loaded", SE ? [f("Last 30 days", num(s30("bookings")))] : []);
+    pg("r_paid", SE ? "info" : "none", SE ? naira(s30("gross_kobo")) + " in 30 days" : "Not loaded", SE ? [f("Paid in, 30 days", naira(s30("gross_kobo")))] : []);
+    pg("r_oma", SE ? "info" : "none", SE ? naira(s30("oma_kobo")) + " in 30 days" : "Not loaded", SE ? [f("Earned, 30 days", naira(s30("oma_kobo")))] : []);
+    pg("r_today", last ? "info" : "none", last ? num(last.bookings) + " bookings · " + naira(last.gross_kobo) : "Not loaded",
+      last ? [f("Day", String(last.day || last.d || "")), f("Bookings", num(last.bookings)), f("Paid in", naira(last.gross_kobo))] : []);
+
+    // Team
+    const ST = X && Array.isArray(X.staff) ? X.staff : null;
+    pg("t_staff", ST ? "info" : "none", ST ? plural(ST.filter((r) => r.active).length, "admin", "admins") + " switched on" : miss("the staff list"),
+      ST ? ST.map((r) => f(r.name || "—", r.active ? "on" + (r.depts && r.depts.length ? " · " + r.depts.join(", ") : "") : "switched off")) : []);
+    pg("t_off", ST ? "info" : "none", ST ? num(ST.filter((r) => !r.active).length) + " switched off" : miss("the staff list"), ST ? [f("Switched off", num(ST.filter((r) => !r.active).length))] : []);
+    const lastOpen = ST ? ST.filter((r) => r.last_open_at).sort((a, b) => new Date(b.last_open_at) - new Date(a.last_open_at))[0] : null;
+    pg("t_recent", ST ? "info" : "none", lastOpen ? ago(lastOpen.last_open_at) + " · " + (lastOpen.name || "an admin") : ST ? "Nobody has signed in yet" : miss("the staff list"),
+      lastOpen ? [f("Who", lastOpen.name || "—"), f("When", ago(lastOpen.last_open_at))] : []);
+    const HR = X && X.req && Array.isArray(X.req.pending) ? X.req.pending : null;
+    pg("t_hr", HR ? (HR.length ? "warn" : "ok") : "none", HR ? (HR.length ? plural(HR.length, "request", "requests") + " waiting for you" : "No requests waiting") : miss("run “HR department” in Supabase"),
+      HR ? [f("Waiting", num(HR.length))] : []);
+
+    // each hub says how its dots are doing
+    BRAIN.nodes.filter((n) => n.g === "page" && n.hub).forEach((h) => {
+      const kids = BRAIN.nodes.filter((n) => n.parent === h.id && S[n.id]);
+      const b = kids.filter((n) => S[n.id].s === "bad").length, w = kids.filter((n) => S[n.id].s === "warn").length;
+      const none = kids.length && kids.every((n) => S[n.id].s === "none");
+      put(h.id, down ? "none" : b ? "bad" : w ? "warn" : none ? "none" : "ok",
+        down ? blind : b ? b + " damaged" + (w ? " · " + w + " need a look" : "") : w ? w + " need a look" : none ? "Nothing could be read yet" : "All clear", []);
+    });
+  }
+
   // Cluster centres say how their members are doing.
   const bad = BRAIN.nodes.filter((n) => n.g === "part" && !n.hub && S[n.id] && S[n.id].s === "bad").length;
   const warn = BRAIN.nodes.filter((n) => n.g === "part" && !n.hub && S[n.id] && S[n.id].s === "warn").length;
@@ -4163,6 +4402,7 @@ const brainBase = (n) => {
   return n.g === "part" && !n.core
     ? (n.st === "bad" ? BRAIN_RED : n.st === "warn" ? P.amber : n.st === "off" ? P.grey : P.pink)
     : n.g === "work" && !n.hub ? (n.st === "warn" ? P.amber : P.grey)
+    : n.g === "page" ? (n.st === "bad" ? BRAIN_RED : n.st === "warn" ? P.amber : n.st === "none" || n.st === "off" ? P.grey : P.sky)
     : n.core ? (n.st === "bad" ? BRAIN_RED : P.core)
     : n.g === "people" ? P.violet : n.g === "money" ? P.money : P.grey;
 };
@@ -4176,7 +4416,7 @@ const brainEnd = (e) => (e && typeof e === "object" ? e.id : e);
 const brainLinkState = (l) => {
   const a = BRAIN.byId[brainEnd(l.source)], b = BRAIN.byId[brainEnd(l.target)];
   if (!a || !b) return "";
-  const leaf = (x) => x.g === "part" && !x.hub && !x.core;
+  const leaf = (x) => (x.g === "part" || x.g === "page") && !x.hub && !x.core;
   if ((leaf(a) && a.st === "bad") || (leaf(b) && b.st === "bad")) return "bad";
   if ((leaf(a) && a.st === "warn") || (leaf(b) && b.st === "warn")) return "warn";
   return "";
@@ -4218,6 +4458,38 @@ function brainSet(D) {
   brainRefresh();
   brainStores();
   brainAuto();
+  brainExtra();
+}
+
+/* The reads the master pages make that the dashboard load does not (11 Dec 2026): no-show cases, refunds, the three money switches,
+   withdrawals in progress, bans, the staff list, HR requests, reported pictures, department groups, user reports and the newest 100
+   bookings. All read-only, all optional: one that fails (its query was never run) just leaves its dots grey. They are asked for
+   about once a minute and only while this tab is open, so the dashboard is no heavier when the brain is not being looked at. */
+async function brainExtra(force) {
+  if (BRAIN.xBusy) return;
+  if (!force && (!brainOn() || Date.now() - (BRAIN.xAt || 0) < 55000)) return;
+  const t = token();
+  if (!t) return;
+  BRAIN.xBusy = true; BRAIN.xAt = Date.now();
+  const one = (fn, args) => rpc(fn, Object.assign({ p_token: t }, args || {})).catch(() => null);
+  try {
+    const [sw, rul, ref, pay2, ban, staff, req, insp, grp, rep, bk] = await Promise.all([
+      one("api_admin_money_switches"),
+      one("api_admin_rulings", { p_status: "open" }),
+      one("api_admin_refunds_waiting"),
+      one("api_admin_payouts", { p_status: "processing" }),
+      one("api_admin_ban_list", { p_limit: 60 }),
+      one("api_master_staff_list"),
+      one("api_master_requests"),
+      one("api_admin_inspo_reports", { p_limit: 60 }),
+      one("api_group_list"),
+      one("api_admin_reports", { p_limit: 200 }),
+      one("api_admin_bookings", { p_limit: 100, p_offset: 0, p_status: null, p_q: null }),
+    ]);
+    BRAIN.X = { sw, rul, ref, pay2, ban, staff, req, insp, grp, rep, bk, at: Date.now() };
+  } catch (e) { /* the brain must never take the dashboard down */ }
+  BRAIN.xBusy = false;
+  try { brainRefresh(); } catch (e) { /* ditto */ }
 }
 
 async function brainStores() {
@@ -4457,14 +4729,20 @@ function brainRefresh() {
 
   const stat = document.getElementById("brainStat");
   const off = parts.filter((n) => n.st === "off");
-  stat.className = "bstat" + (bad.length ? " bad" : warn.length ? " warn" : off.length ? " off" : "");
+  // the master pages' dots: something waiting for her (a refund, an HR request, an unreviewed report) is a "need a look" too
+  const pgs = BRAIN.nodes.filter((n) => n.g === "page" && !n.hub && (n.st === "warn" || n.st === "bad"));
+  stat.className = "bstat" + (bad.length ? " bad" : warn.length || pgs.length ? " warn" : off.length ? " off" : "");
   stat.lastChild.textContent = bad.length
     ? bad.length + " damaged: " + bad.map((n) => n.name).join(", ")
-    : warn.length ? "Working · " + warn.length + " need a look" : off.length ? off.map((n) => n.name).join(", ") + " offline" : "Everything working";
+    : warn.length ? "Working · " + warn.length + " need a look" + (pgs.length ? " · " + pgs.length + " on the pages" : "")
+    : pgs.length ? "Working · " + pgs.length + " on the pages need a look"
+    : off.length ? off.map((n) => n.name).join(", ") + " offline" : "Everything working";
 
   document.getElementById("brainScope").innerHTML =
     "Checked from the dashboard’s own numbers, about every minute while this page is open: the database, bookings, escrow, payouts, "
-    + "alerts, care chat and ID checks. The four apps come from a status file"
+    + "alerts, care chat and ID checks. The light-blue hubs are the pages of this dashboard (Users, Tech services, Bookings, Finances, Customer care, "
+    + "Messages, Mischief, Reports, Team); each dot on them is a live number from that page, read about once a minute while this tab is open, and amber when something there is waiting for you. "
+    + "The four apps come from a status file"
     + (BRAIN.stores && BRAIN.stores.asOf ? " last updated " + esc(BRAIN.stores.asOf) : " that is not there yet")
     + ". It also reads the database’s own list of jobs, switches and features every hour, so new parts appear by themselves and each part’s scheduled jobs and usual numbers are checked"
     + (BRAIN.A ? " (" + num((BRAIN.A.learning || {}).metrics) + " tables watched, " + num((BRAIN.A.learning || {}).days) + " day(s) of history)" : " (needs the Supabase query Self-growing company brain)")
@@ -4490,7 +4768,7 @@ function brainRefresh() {
 }
 
 function brainLabelClass(n) {
-  return "bl" + (n.core ? " core" : n.hub ? " hub" : "") + (n.st === "bad" && n.g === "part" ? " bad" : n.st === "warn" ? " warn" : n.st === "off" && n.g === "part" ? " off" : "")
+  return "bl" + (n.core ? " core" : n.hub ? " hub" : "") + (n.st === "bad" && (n.g === "part" || n.g === "page") ? " bad" : n.st === "warn" ? " warn" : n.st === "off" && n.g === "part" ? " off" : "")
     + (n.core && n.st === "bad" ? " cbad" : "")
     + (n.st === "warn" && !n.hub && !n.core ? " beepy" : "")
     + (BRAIN.sel === n.id ? " sel" : "");
@@ -4499,11 +4777,14 @@ function brainLabelClass(n) {
 function brainList() {
   const el = document.getElementById("brainList");
   const row = (n) => `<button type="button" class="brow ${n.st === "bad" ? "bad" : ""}" data-bn="${esc(n.id)}">
-      <span class="sd ${n.g === "part" ? esc(n.st === "info" ? "" : n.st === "ok" ? "" : n.st) : n.g === "work" ? esc(n.st === "warn" ? "warn" : "none") : esc(n.g)}"></span>
+      <span class="sd ${n.g === "part" ? esc(n.st === "info" ? "" : n.st === "ok" ? "" : n.st) : n.g === "work" ? esc(n.st === "warn" ? "warn" : "none") : n.g === "page" ? esc(n.st === "ok" || n.st === "info" ? "pg" : n.st) : esc(n.g)}"></span>
       <span class="nm">${esc(n.name)}</span><span class="sx">${esc(n.line)}</span></button>`;
   el.innerHTML = ["part", "people", "money", "work"].map((g) =>
     `<div class="lbl" style="margin:14px 0 2px">${esc(BRAIN_GROUPS[g].name)}</div>`
-    + BRAIN.nodes.filter((n) => n.g === g && !n.hub && !n.core).map(row).join("")).join("");
+    + BRAIN.nodes.filter((n) => n.g === g && !n.hub && !n.core).map(row).join("")).join("")
+    + BRAIN.nodes.filter((n) => n.g === "page" && n.hub).map((h) =>
+      `<div class="lbl" style="margin:14px 0 2px">${esc(h.name)}${h.line ? " · " + esc(h.line) : ""}</div>`
+      + BRAIN.nodes.filter((n) => n.parent === h.id).map(row).join("")).join("");
 }
 
 /* ── the tap panel ── */
@@ -4511,9 +4792,9 @@ function brainPanel(id) {
   const n = BRAIN.byId[id], p = document.getElementById("brainPanel");
   if (!n) { brainClose(); return; }
   const stWords = { bad: "Damaged", warn: "Needs a look", ok: "Working", none: "", info: "" };
-  const showState = n.g === "part" || n.core || (n.g === "work" && !n.hub);
-  const sclass = n.g === "work" && !n.hub ? (n.st === "warn" ? "warn" : "none") : n.st === "info" ? "none" : n.st;
-  const sword = n.g === "work" && !n.hub ? (n.st === "warn" ? "Waiting" : "Nothing waiting") : (stWords[n.st] || "");
+  const showState = n.g === "part" || n.g === "page" || n.core || (n.g === "work" && !n.hub);
+  const sclass = n.g === "work" && !n.hub ? (n.st === "warn" ? "warn" : "none") : n.g === "page" && (n.st === "ok" || n.st === "info") ? "pg" : n.st === "info" ? "none" : n.st;
+  const sword = n.g === "work" && !n.hub ? (n.st === "warn" ? "Waiting" : "Nothing waiting") : n.g === "page" && n.st === "ok" ? "" : (stWords[n.st] || "");
   const nb = BRAIN.nbr[id].map((x) => BRAIN.byId[x]).filter((x) => x && !x.hub && !x.core);
   p.innerHTML = `<button type="button" class="bx" data-bclose aria-label="Close">×</button>
     <span class="bg">${esc(BRAIN_GROUPS[n.g].name)}</span>
@@ -4522,7 +4803,7 @@ function brainPanel(id) {
     <p>${esc(n.desc || "")}</p>
     ${n.facts.length ? `<div class="bkv">${n.facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
     ${nb.length ? `<div class="bconn">Connected to ${nb.slice(0, 12).map((x) => `<button type="button" data-bn="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div>` : ""}
-    ${n.page ? `<button type="button" class="bgo" data-bgo="${esc(n.page)}">Open ${esc(n.page === "dashboard" ? "the dashboard" : n.page === "users" ? "Users" : n.page === "finances" ? "Finances" : n.page === "bookings" ? "Bookings" : n.page === "care" ? "Customer care" : n.page === "team" ? "Team" : n.page === "messages" ? "Messages" : n.page)}</button>` : ""}`;
+    ${n.page ? `<button type="button" class="bgo" data-bgo="${esc(n.page)}">Open ${esc(n.page === "dashboard" ? "the dashboard" : n.page === "care" ? "Customer care" : String(n.page).charAt(0).toUpperCase() + String(n.page).slice(1))}</button>` : ""}`;
   p.hidden = false;
 }
 
@@ -4581,20 +4862,93 @@ function loadBrainLib() {
    edge, which is what a thing you can turn around is meant to do. Keeps the
    direction you are looking from; a tall phone screen needs to stand further
    back than a wide one. */
+/* Fit the picture to the stage so it FILLS it (11 Dec 2026, Kamsy: "i want the arrangement to look full and not scanty").
+   The picture turns about the upright line through Oma, so how far a dot reaches sideways is its distance from that line
+   (hypot of x and z), whatever the turn. The camera is put as close as it can be while every dot still sits inside the stage with a
+   small margin, worked out dot by dot with the real perspective, for the real width and height of the stage. */
 function brainFit(ms) {
   const g = BRAIN.g, st = document.getElementById("brainStage");
   if (!g || !st.clientWidth) return;
-  let R = 60;
-  BRAIN.nodes.forEach((n) => { if (n.x != null) R = Math.max(R, Math.hypot(n.x, n.y, n.z)); });
-  const aspect = st.clientWidth / st.clientHeight;
-  const d = (R * 0.92) / (Math.tan(25 * Math.PI / 180) * Math.min(1, aspect));
+  const t = Math.tan(25 * Math.PI / 180), aspect = st.clientWidth / st.clientHeight;
+  const mh = t * aspect * 0.93, mv = t * 0.9;
+  let d = 60;
+  BRAIN.nodes.forEach((n) => {
+    if (n.x == null) return;
+    const r = Math.hypot(n.x, n.z), y = Math.abs(n.y);
+    d = Math.max(d, r * Math.sqrt(1 + 1 / (mh * mh)), r + y / mv);
+  });
   const c = g.camera().position, len = Math.hypot(c.x, c.y, c.z) || 1;
   g.cameraPosition({ x: (c.x / len) * d, y: (c.y / len) * d, z: (c.z / len) * d }, { x: 0, y: 0, z: 0 }, ms);
 }
 
+/* The picture is a ball when it settles. On a wide screen a ball leaves the sides empty, so it is squashed upright to the shape
+   of the stage (wide = a flatter disc, tall phone = a taller ball). Done once when it settles, and again when the stage changes
+   shape (full screen, rotating a phone). The turn only ever uses a dot's settled height, so scaling that is enough. */
+/* Seed the layout: the hubs are spread evenly over a ball around Oma and each hub's dots start in a small shell around their own hub,
+   so the settled picture is even and every page has its own place, instead of one big clump with strays. The layout engine then
+   refines it with the real connections. */
+function brainSeed() {
+  const hubs = BRAIN.nodes.filter((n) => n.hub && !n.core);
+  const R = BRAIN_SEED_R + hubs.length * 5;
+  hubs.forEach((h, i) => {
+    const y = 1 - 2 * (i + 0.5) / hubs.length, r = Math.sqrt(1 - y * y), a = i * 2.399963;
+    h.x = Math.cos(a) * r * R; h.y = y * R; h.z = Math.sin(a) * r * R;
+  });
+  const kids = {};
+  BRAIN.nodes.forEach((n) => { if (!n.hub && !n.core) { const k = n.parent || "c_" + n.g; (kids[k] = kids[k] || []).push(n); } });
+  Object.keys(kids).forEach((k) => {
+    const h = BRAIN.byId[k];
+    if (!h || h.x == null) return;
+    const m = kids[k].length, sp = 26 + 24 * Math.cbrt(m);
+    kids[k].forEach((n, i) => {
+      const yy = 1 - 2 * (i + 0.5) / m, rr = Math.sqrt(1 - yy * yy), aa = i * 2.399963;
+      n.x = h.x + Math.cos(aa) * rr * sp; n.y = h.y + yy * sp; n.z = h.z + Math.sin(aa) * rr * sp;
+    });
+  });
+}
+
+/* After it settles: make it as wide one way as the other (the picture turns, so a long thin cloud would look narrow half
+   the time), and pull the few dots that drifted far out back towards the rest so the picture fills its space evenly. */
+function brainRound() {
+  const ns = BRAIN.nodes.filter((n) => n.x != null && !n.core);
+  if (ns.length < 8) return;
+  let sxx = 0, szz = 0, sxz = 0;
+  ns.forEach((n) => { sxx += n.x * n.x; szz += n.z * n.z; sxz += n.x * n.z; });
+  const th = 0.5 * Math.atan2(2 * sxz, sxx - szz), c = Math.cos(th), s2 = Math.sin(th);
+  const l1 = (sxx + szz) / 2 + Math.hypot((sxx - szz) / 2, sxz), l2 = (sxx + szz) / 2 - Math.hypot((sxx - szz) / 2, sxz);
+  const k = Math.max(1, Math.min(BRAIN_ROUND_MAX, Math.sqrt(l1 / Math.max(l2, 1))));
+  ns.forEach((n) => {
+    const u = n.x * c + n.z * s2, v = -n.x * s2 + n.z * c, v2 = v * k;
+    n.x = u * c - v2 * s2; n.z = u * s2 + v2 * c;
+  });
+  const rho = ns.map((n) => Math.hypot(n.x, n.y, n.z)).sort((a, b) => a - b);
+  const p = rho[Math.floor(rho.length * BRAIN_CLAMP_AT)] || 1;
+  ns.forEach((n) => {
+    const r = Math.hypot(n.x, n.y, n.z);
+    if (r > p) { const f = (p + (r - p) * 0.4) / r; n.x *= f; n.y *= f; n.z *= f; }
+  });
+}
+
+function brainYScale() {
+  const st = document.getElementById("brainStage");
+  const a = st && st.clientHeight ? st.clientWidth / st.clientHeight : 1.6;
+  return Math.max(0.6, Math.min(1.5, 1.05 / a));
+}
+function brainReshape() {
+  if (!BRAIN.g) return;
+  const k = brainYScale(), prev = BRAIN.ys || 1;
+  if (BRAIN.ys && Math.abs(k - prev) < 0.03) return;
+  const r = k / prev;
+  BRAIN.nodes.forEach((n) => { if (n.y != null) n.y *= r; if (n.by != null) n.by *= r; });
+  BRAIN.ys = k;
+}
+
 function brainSize() {
   const st = document.getElementById("brainStage");
-  if (BRAIN.g && st.clientWidth) BRAIN.g.width(st.clientWidth).height(st.clientHeight);
+  if (BRAIN.g && st.clientWidth) {
+    BRAIN.g.width(st.clientWidth).height(st.clientHeight);
+    if (BRAIN.settled) { brainReshape(); if (!BRAIN.touched && !BRAIN.sel) brainFit(300); }
+  }
 }
 
 /* Everything orbits Oma (3 Nov 2026: "let everything orbit around oma"; 4 Nov 2026: "let it just
@@ -4607,6 +4961,10 @@ function brainSize() {
    engine, which keeps ticking, so the dots, lines, sparks and labels all follow. It stops while a dot
    is open (so you can read it), with "Stop spinning", and for people who asked their phone for less
    motion. */
+/* Layout, tuned by measuring how much of the stage the settled picture fills (11 Dec 2026): how hard dots push each other apart, how hard
+   they are pulled in towards Oma, how far out the hubs start, how strongly the cross-connections pull (low: the clusters keep their
+   own place and the picture fills the stage), how far a dot sits from its hub. */
+const BRAIN_CHARGE = -300, BRAIN_GRAVITY = 0.10, BRAIN_SEED_R = 150, BRAIN_ROUND_MAX = 1.8, BRAIN_CLAMP_AT = 0.9, BRAIN_FLOW_K = 0.03, BRAIN_HUB_D = 90;   // how hard dots push each other apart, and how hard they are pulled in towards Oma
 const BRAIN_ORBIT_SPEED = -0.1;   // radians per second; negative = clockwise seen from above (about 63 s a turn)
 function brainOrbitStart() {
   const g = BRAIN.g;
@@ -4636,6 +4994,7 @@ function brainOrbitStart() {
   };
   force.initialize = () => {};
   g.d3Force("charge", null);      // the settled shape is kept: no more pushing and pulling
+  g.d3Force("gravity", null);
   g.d3Force("link", null);
   g.d3Force("center", null);
   g.d3Force("orbit", force);
@@ -4648,6 +5007,7 @@ function brainOrbitStart() {
 
 async function brainEnter() {
   brainRefresh();
+  brainExtra(true);
   if (BRAIN.g) { brainSize(); brainLoop(); return; }
   if (BRAIN.libFail) return;
   try {
@@ -4659,7 +5019,7 @@ async function brainEnter() {
       .width(stage.clientWidth).height(stage.clientHeight)
       .backgroundColor("rgba(0,0,0,0)")
       .showNavInfo(false)
-      .nodeRelSize(3)
+      .nodeRelSize(3.4)
       .nodeVal((n) => n.val)
       .nodeColor(brainColor)
       .nodeOpacity(0.95)
@@ -4682,12 +5042,23 @@ async function brainEnter() {
       .cooldownTicks(0)
       // Fit the picture to the stage while it settles, until somebody takes the
       // camera themselves. Without this the opening view is far too small.
-      .onEngineStop(() => { if (!BRAIN.touched) brainFit(600); brainOrbitStart(); })
+      .onEngineStop(() => { if (!BRAIN.settled) brainRound(); BRAIN.settled = true; brainReshape(); if (!BRAIN.touched) brainFit(600); brainOrbitStart(); })
       ;
     // Oma sits in the middle; the four clusters hang off it; the real
     // connections pull related dots together across the clusters.
-    g.d3Force("charge").strength(-520);
-    g.d3Force("link").distance((l) => (l.kind === "hub" ? 125 : 80)).strength((l) => (l.kind === "hub" ? 0.8 : 0.22));
+    g.d3Force("charge").strength(BRAIN_CHARGE);
+    g.d3Force("link").distance((l) => (l.kind === "hub" ? BRAIN_HUB_D : 70)).strength((l) => (l.kind === "hub" ? 0.8 : BRAIN_FLOW_K));
+    // A gentle pull towards Oma, so a dot with few lines is not left floating far out and the picture fills its space evenly.
+    const gravity = (alpha) => {
+      const k = BRAIN_GRAVITY * alpha;
+      for (const n of BRAIN.nodes) { if (n.core || n.x == null) continue; n.vx -= n.x * k; n.vy -= n.y * k; n.vz -= n.z * k; }
+    };
+    gravity.initialize = () => {};
+    g.d3Force("gravity", gravity);
+    // Oma is held in the exact middle from the start, so the pull towards the middle and the push apart balance around her
+    // and the picture settles evenly around her, not off to one side.
+    if (BRAIN.byId.oma) { const core = BRAIN.byId.oma; core.fx = 0; core.fy = 0; core.fz = 0; core.x = core.y = core.z = 0; }
+    brainSeed();
     g.graphData({ nodes: BRAIN.nodes, links: BRAIN.links });
     const c = g.controls();
     c.addEventListener("start", () => { BRAIN.touched = true; });
@@ -4716,6 +5087,38 @@ async function brainEnter() {
   }
 }
 
+/* With a hundred dots the names pile up on each other. Names are placed front to back (Oma, the hubs and anything amber or red first),
+   and a name that would print over one already placed is hidden; its dot stays, and it comes back when the picture turns, when you
+   tap the dot, or when you tap a dot next to it. */
+function brainDeclutter(items) {
+  const placed = [], core = BRAIN.byId.oma;
+  if (core && BRAIN.els.oma && BRAIN.els.oma.style.display !== "none" && core.lg) {
+    const q = BRAIN.els.oma.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);
+    if (q) placed.push({ x0: +q[1] - core.lg / 2, x1: +q[1] + core.lg / 2, y0: +q[2] - core.lg / 2, y1: +q[2] + core.lg / 2 + 26 });
+  }
+  const rank = (it) => (it.n.hub ? 0 : it.n.st === "bad" ? 1 : it.n.st === "warn" ? 2 : 3);
+  items.sort((p, q) => rank(p) - rank(q) || p.depth - q.depth);
+  for (const it of items) {
+    const n = it.n, t = it.el.firstElementChild && it.el.querySelector(".t");
+    if (!t) continue;
+    const txt = t.textContent;
+    if (n._twt !== txt) { n._twt = txt; n._tw = t.offsetWidth || txt.length * 7; }
+    const w = n._tw || 80, h = n.hub ? 20 : 16, top = it.y + (n.hub ? 19 : 13);
+    const r = { x0: it.x - w / 2 - 3, x1: it.x + w / 2 + 3, y0: top - 1, y1: top + h };
+    const keep = BRAIN.sel ? (n.id === BRAIN.sel || !brainDimmed(n.id)) : (n.hub || n.st === "bad" || n.st === "warn");
+    let hit = false;
+    if (!keep) {
+      const area = (r.x1 - r.x0) * (r.y1 - r.y0);
+      for (const p of placed) {
+        const ox = Math.min(r.x1, p.x1) - Math.max(r.x0, p.x0), oy = Math.min(r.y1, p.y1) - Math.max(r.y0, p.y0);
+        if (ox > 0 && oy > 0 && ox * oy > 0.22 * area) { hit = true; break; }
+      }
+    }
+    if (hit) { it.el.style.opacity = "0"; continue; }
+    placed.push(r);
+  }
+}
+
 function brainLoop() {
   if (BRAIN.raf) return;
   const tick = () => {
@@ -4727,6 +5130,7 @@ function brainLoop() {
     let R = 1;
     for (const n of BRAIN.nodes) if (n.x != null) R = Math.max(R, Math.hypot(n.x, n.y, n.z));
     const D = Math.hypot(cp.x, cp.y, cp.z);
+    const items = [];
     for (const n of BRAIN.nodes) {
       const el = BRAIN.els[n.id];
       if (!el) continue;
@@ -4737,23 +5141,24 @@ function brainLoop() {
       el.style.display = "";
       el.style.transform = "translate(" + c.x.toFixed(1) + "px," + c.y.toFixed(1) + "px)";
       // 1 at the front of the picture, fading to nearly nothing at the back.
-      let a = Math.pow(Math.max(0, Math.min(1, (D + R - depth) / (2 * R))), 1.4);
-      a = Math.max(0.1, a);
+      let a = Math.pow(Math.max(0, Math.min(1, (D + R - depth) / (2 * R))), 1.1);
+      a = Math.max(n.hub ? 0.75 : 0.3, a);
       if (BRAIN.sel) a = n.id === BRAIN.sel || !brainDimmed(n.id) ? Math.max(a, 0.85) : 0.12;
-      else if (n.st === "bad" && n.g === "part") a = Math.max(a, 0.8);
+      else if (n.st === "bad" && (n.g === "part" || n.g === "page")) a = Math.max(a, 0.8);
       if (n.core) {
         // The Oma logo is a little wider than the ball it covers (so it grows and shrinks with the camera, and never gets too small to read) and is never
         // faded for being in the middle of the picture; the name under it still fades like every other label.
-        const R0 = Math.cbrt(n.val || 18) * 3;   // the ball's radius: nodeVal 18, nodeRelSize 3
+        const R0 = Math.cbrt(n.val || 18) * 3.4;   // the ball's radius: nodeVal 18, nodeRelSize 3.4
         const q = g.graph2ScreenCoords(n.x + e[0] * R0, n.y + e[1] * R0, n.z + e[2] * R0);
         const side = Math.max(34, Math.min(190, 2.3 * Math.hypot(q.x - c.x, q.y - c.y)));
         if (Math.abs((n.lg || 0) - side) > 0.4) { n.lg = side; el.style.setProperty("--lg", side.toFixed(1) + "px"); }
         const solid = BRAIN.sel ? a : 1;
         el.style.opacity = solid.toFixed(2);
         el.style.setProperty("--ta", (a / solid).toFixed(2));
-      } else el.style.opacity = a.toFixed(2);
+      } else { el.style.opacity = a.toFixed(2); items.push({ n, el, x: c.x, y: c.y, depth, a }); }
       el.style.zIndex = Math.round(1000 - depth);
     }
+    brainDeclutter(items);
     BRAIN.raf = requestAnimationFrame(tick);
   };
   BRAIN.raf = requestAnimationFrame(tick);
@@ -4942,7 +5347,7 @@ async function load() {
 
     drawTrouble(tr);
     drawGlobe(globe);
-    try { brainSet({ ok: true, ms: Math.round(performance.now() - __t0), at: Date.now(), o, tr, ls: listings }); }
+    try { brainSet({ ok: true, ms: Math.round(performance.now() - __t0), at: Date.now(), o, tr, ls: listings, vi: visits, av: avail, fk: folk, po: payouts, se: series }); }
     catch (e) { /* the brain must never take the dashboard down */ }
     setVisits(visits);
     setAvailable(avail);
@@ -5064,7 +5469,7 @@ async function load() {
     // or a server error). A bug while drawing the page, or a missing SQL file
     // (404), is not the database being damaged.
     if (err.status >= 500 || /failed to fetch|networkerror|load failed|network request failed|not connected/i.test(err.message || "")) {
-      try { brainSet({ ok: false, err: err.message, at: Date.now(), o: BRAIN.D && BRAIN.D.o, tr: BRAIN.D && BRAIN.D.tr, ls: BRAIN.D && BRAIN.D.ls }); }
+      try { brainSet(Object.assign({}, BRAIN.D || {}, { ok: false, err: err.message, at: Date.now() })); }
       catch (e) { /* the brain must never take the dashboard down */ }
     }
     // Anything else is worth seeing rather than swallowing — a dashboard that
