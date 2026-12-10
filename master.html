@@ -869,10 +869,17 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
                  on the globe". The top Refresh redraws the whole dashboard; this
                  one asks only for the people list and the globe. -->
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px">
-              <div class="lbl" style="margin:0">Everyone who has signed up</div>
+              <div class="lbl" style="margin:0">Signed in today</div>
               <button class="btn sm plain" id="refreshPeople" type="button">Refresh</button>
               <span class="sub" id="refreshPeopleAt" style="font-size:12px"></span>
             </div>
+            <!-- 10 Dec 2026, Kamsy: "remove this to searching for the users ... the only
+                 users it should show is only the users signed in for the day". The list
+                 no longer shows everyone: it shows who opened Oma today (a Nigerian day,
+                 the same day the visit counts use), and this box finds anyone else. -->
+            <input id="folkQ" type="search" placeholder="Search anyone by name or email"
+                   autocomplete="off" spellcheck="false"
+                   style="width:100%;max-width:420px;margin:0 0 12px">
             <div class="card scroll" id="folk"></div>
             <div id="folkCap" class="sub" style="font-size:12.5px;margin-top:8px"></div>
           </section>
@@ -3549,7 +3556,16 @@ function drawUserTiles(o, v) {
   }
 }
 
+/* "Signed in today" = opened Oma today. Days are Nigerian days (Africa/Lagos),
+   the same as the visit counts (visits.sql), whatever time zone this browser is in. */
+function lagosDay(t) {
+  try { return new Date(t).toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" }); }
+  catch (e) { return ""; }
+}
+let peopleData = null;
 function drawPeople(g) {
+  if (arguments.length) peopleData = g;
+  else g = peopleData;
   const slot = document.getElementById("folk");
   const cap = document.getElementById("folkCap");
   if (!slot || !cap) return;
@@ -3561,10 +3577,31 @@ function drawPeople(g) {
     return;
   }
 
-  const rows = (g.people || []).filter((p) => !p.deleted);
+  const everyone = (g.people || []).filter((p) => !p.deleted);
+  const qEl = document.getElementById("folkQ");
+  const q = qEl ? qEl.value.trim().toLowerCase() : "";
+  const today = lagosDay(Date.now());
+  const visitOf = (p) => visitsIdx["id:" + p.id] || visitsIdx["e:" + String(p.email || "").toLowerCase()];
+  const seenToday = (p) => { const r = visitOf(p); return !!(r && r.last_at && lagosDay(r.last_at) === today); };
+  let rows, why = "";
+  if (q) {
+    // searching looks at everyone, not just today
+    rows = everyone.filter((p) => [p.name, p.real_name, p.email].some((x) => String(x || "").toLowerCase().includes(q)));
+    why = rows.length + " of " + everyone.length + " match \u201c" + qEl.value.trim() + "\u201d.";
+  } else if (visitsData) {
+    rows = everyone.filter(seenToday).sort((a, b) =>
+      new Date((visitOf(b) || {}).last_at) - new Date((visitOf(a) || {}).last_at));
+    why = rows.length + (rows.length === 1 ? " person has" : " people have") + " opened Oma today. "
+      + "Type a name or email above to find anyone else (" + everyone.length + " signed up in all).";
+  } else {
+    // visits.sql is not loaded: nothing says who opened Oma today, so show the list rather than nothing
+    rows = everyone;
+    why = "Run <b>Visits count</b> in Supabase to show only the people who opened Oma today. Showing everyone for now.";
+  }
   if (!rows.length) {
-    slot.innerHTML = '<div class="empty">Nobody has signed up yet.</div>';
-    cap.textContent = "";
+    slot.innerHTML = '<div class="empty">' + (q ? "Nobody matches that." : everyone.length
+      ? "Nobody has signed in yet today." : "Nobody has signed up yet.") + "</div>";
+    cap.innerHTML = why;
     return;
   }
 
@@ -3612,22 +3649,9 @@ function drawPeople(g) {
         + "</td></tr>").join("")
     + "</tbody></table>";
 
-  const total = Number(g.live || rows.length);
-  const located = Number(g.located || 0);
-  const named = Number(g.named || 0);
-  cap.textContent = total + " signed up · " + located + " on the globe · "
-    + Math.max(0, total - located)
-    + " with no location, which is normal: Oma records where somebody is only "
-    + "if they open it signed in having already allowed location, and it never asks."
-    // The number that says whether the name fix has taken. It was zero for
-    // everybody until people.sql created the function the app had been
-    // calling into the void — see the header of that file.
-    + (named < total
-        ? "  ·  " + named + " of " + total + " have given a name; the greyed "
-          + "ones are worked out from an email or a business name, and fill in "
-          + "as people open the updated app."
-        : "");
+  cap.innerHTML = why;
 }
+document.getElementById("folkQ").addEventListener("input", () => drawPeople());
 
 /* Everything that depends on how close the camera is: which earth, how big a
    dot, how far apart people standing in the same town are drawn. */
