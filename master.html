@@ -2310,13 +2310,16 @@ async function refreshPeople() {
   if (btn) { btn.disabled = true; btn.textContent = "Refreshing…"; }
   if (at) at.textContent = "";
   try {
-    const [globe, people, visits] = await Promise.all([
+    const [globe, people, visits, avail] = await Promise.all([
       rpc("api_admin_globe", { p_token: t }).catch(soft),
       rpc("api_admin_people", { p_token: t, p_limit: 200 }).catch(soft),
       rpc("api_admin_visits", { p_token: t }).catch(soft),
+      rpc("api_admin_available_users", { p_token: t }).catch(soft),
     ]);
     const x = folk ? folk.scrollLeft : 0;
     setVisits(visits);
+    setAvailable(avail);
+    if (lastOverview) drawUserTiles(lastOverview, visits);
     drawGlobe(globe);
     drawPeople(people);
     if (folk) folk.scrollLeft = x;
@@ -3500,12 +3503,26 @@ function visitCell(p) {
     + '<div class="sub" style="font-size:12px;margin-top:2px">last ' + esc(ago(r.last_at)) + "</div>";
 }
 
+/* Available accounts: people who signed up and still have a working account
+   (not deleted, not banned). It comes from its own function,
+   api_admin_available_users ("Available users" in Supabase), so the old
+   overview number is never replaced behind its back: until that SQL is run
+   the card keeps showing everyone who signed up and says so. */
+let availData = null, lastOverview = null;
+function setAvailable(a) {
+  availData = a && Number.isFinite(Number(a.available)) ? a : null;
+}
+
 function drawUserTiles(o, v) {
   const el = document.getElementById("userTiles");
   const cap = document.getElementById("userTilesCap");
   if (!el || !cap) return;
+  lastOverview = o;
   const pe = (o && o.people) || {};
-  const tiles = [tile("Total users", num(pe.users), num(pe.users_7d) + " new this week")];
+  const av = availData;
+  const tiles = [av
+    ? tile("Available accounts", num(av.available), num(av.new_7d) + " new this week")
+    : tile("Total users", num(pe.users), num(pe.users_7d) + " new this week")];
   if (v) {
     const since = v.since
       ? new Date(v.since + "T00:00:00").toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })
@@ -3521,6 +3538,15 @@ function drawUserTiles(o, v) {
     cap.innerHTML = "Visits are not loaded yet &mdash; run <b>Visits count</b> in Supabase.";
   }
   el.innerHTML = tiles.join("");
+  if (av) {
+    const all = Number(av.available) + Number(av.deleted || 0) + Number(av.banned || 0);
+    cap.textContent += (cap.textContent ? " " : "")
+      + "Available accounts are people whose account still works: not deleted and not banned. "
+      + num(all) + " have signed up in all (" + num(av.deleted || 0) + " deleted, " + num(av.banned || 0) + " banned).";
+  } else {
+    cap.innerHTML += (cap.textContent ? " " : "")
+      + "This card counts everyone who ever signed up &mdash; run <b>Available users</b> in Supabase to count only the accounts still available.";
+  }
 }
 
 function drawPeople(g) {
@@ -4858,7 +4884,7 @@ async function load() {
   try { banRefreshAll(); } catch (e) { /* the ban box is not built yet */ }
   try {
     const __t0 = performance.now();
-    const [o, tr, series, recent, pix, globe, folk, payouts, visits, listings] = await Promise.all([
+    const [o, tr, series, recent, pix, globe, folk, payouts, visits, listings, avail] = await Promise.all([
       rpc("api_admin_overview", { p_token: t }),
       rpc("api_admin_trouble", { p_token: t }),
       rpc("api_admin_series", { p_token: t, p_days: 30 }),
@@ -4885,6 +4911,9 @@ async function load() {
       // 100, not 12: the table still shows 12, but the company brain checks every one of them against its
       // owner's ID check (see "drift" in brainCompute).
       rpc("api_admin_listings", { p_token: t, p_limit: 100 }).catch(() => null),
+      // available-users.sql may not be loaded yet: the Users card then keeps the
+      // old "everyone who signed up" number and says to run it.
+      rpc("api_admin_available_users", { p_token: t }).catch(() => null),
     ]);
 
     drawTrouble(tr);
@@ -4892,6 +4921,7 @@ async function load() {
     try { brainSet({ ok: true, ms: Math.round(performance.now() - __t0), at: Date.now(), o, tr, ls: listings }); }
     catch (e) { /* the brain must never take the dashboard down */ }
     setVisits(visits);
+    setAvailable(avail);
     drawPeople(folk);
     drawUserTiles(o, visits);
     drawPayouts(payouts);
