@@ -86,9 +86,18 @@
   font-size:11px;font-weight:600;color:#efe7f5;letter-spacing:.01em;
   text-shadow:0 1px 3px #000,0 0 7px #000}
 .bl.hub .t{font-size:13px;font-weight:700;transform:translate(-50%,19px)}
-.bl.core .t{font-size:15px;font-weight:800;transform:translate(-50%,27px)}
+.bl.core .t{font-size:15px;font-weight:800;transform:translate(-50%,calc(var(--lg,44px) / 2 + 9px));opacity:var(--ta,1)}
 .bl.bad .t{color:#ff8a80}
 .bl.warn .t{color:#ffe566}
+.bl.off .t{color:#aeb3c6}
+/* 8 Dec 2026: the middle dot is the Oma logo, not a plain ball. Both pictures are in the label; the stage's
+   light/dark choice shows one of them. brainLoop sets --lg so the logo is exactly as wide as the ball it covers. */
+.bl .blogo{display:none;position:absolute;left:0;top:0;width:var(--lg,44px);height:var(--lg,44px);
+  margin:calc(var(--lg,44px) / -2) 0 0 calc(var(--lg,44px) / -2);border-radius:27%}
+.bl.core .blogo.dk{display:block;box-shadow:0 0 0 1px rgba(255,93,163,.45),0 2px 12px rgba(0,0,0,.55)}
+.brainstage.lt .bl.core .blogo.dk{display:none}
+.brainstage.lt .bl.core .blogo.lt{display:block;box-shadow:0 2px 12px rgba(42,29,53,.28)}
+.brainstage .bl.core.cbad .blogo.dk,.brainstage.lt .bl.core.cbad .blogo.lt{box-shadow:0 0 0 3px #ff3b30,0 0 18px 4px rgba(255,59,48,.65)}
 .bl.sel .t{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .bring{display:none;position:absolute;left:-17px;top:-17px;width:34px;height:34px;
   border-radius:50%;border:2px solid #ff3b30;box-shadow:0 0 14px 2px rgba(255,59,48,.65);
@@ -107,6 +116,8 @@
 .bstat i{width:9px;height:9px;border-radius:50%;background:#4ed08c;flex:none}
 .bstat.warn{background:rgba(255,214,10,.16);border-color:rgba(255,214,10,.55);color:#ffe566}
 .bstat.warn i{background:#ffd60a;animation:bpulsey 1.5s ease-out infinite}
+.bstat.off{background:rgba(143,147,168,.16);border-color:rgba(143,147,168,.5);color:#cfd2de}
+.bstat.off i{background:#8f93a8}
 .bstat.bad{background:rgba(255,59,48,.2);border-color:rgba(255,59,48,.6);color:#ffb3ad}
 .bstat.bad i{background:#ff3b30;animation:bpulse 1.1s ease-out infinite}
 .btools{display:flex;gap:6px}
@@ -131,7 +142,7 @@
 .bpanel .bst{margin:8px 0 2px;font-size:13.5px;font-weight:700;display:flex;gap:7px;align-items:flex-start}
 .bpanel .bst i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none}
 .bpanel .ok i{background:var(--b-pink)}.bpanel .warn i{background:var(--b-amber)}
-.bpanel .bad i{background:#ff3b30}.bpanel .none i{background:var(--b-grey)}
+.bpanel .bad i{background:#ff3b30}.bpanel .none i,.bpanel .off i{background:var(--b-grey)}
 .bpanel .bad{color:#ff9a92}.bpanel .warn{color:#ffe566}
 .bpanel p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#d9cfe4}
 .bpanel .bkv{margin-top:10px;border-top:1px solid rgba(255,255,255,.12)}
@@ -148,7 +159,7 @@
   cursor:pointer}
 .brow:last-child{border-bottom:0}
 .brow .sd{width:10px;height:10px;border-radius:50%;flex:none;background:var(--pink)}
-.brow .sd.warn{background:#ffd60a}.brow .sd.bad{background:#ff3b30}.brow .sd.none{background:#9aa0b4}
+.brow .sd.warn{background:#ffd60a}.brow .sd.bad{background:#ff3b30}.brow .sd.none,.brow .sd.off{background:#9aa0b4}
 .brow .sd.people{background:#8b5cf6}.brow .sd.money{background:#2bb673}
 .bgrow .nl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
 .bgrow .nl:last-child{border-bottom:0}
@@ -181,11 +192,14 @@ html.brainfull{overflow:hidden}
 .brainstage.lt .bl .t{color:#2a1d35;text-shadow:0 1px 3px #fff,0 0 7px #fff,0 0 12px rgba(255,255,255,.9)}
 .brainstage.lt .bl.bad .t{color:#c0392b}
 .brainstage.lt .bl.warn .t{color:#8f5f00}
+.brainstage.lt .bl.off .t{color:#6b7088}
 .brainstage.lt .bl.sel .t{color:#000}
 .brainstage.lt .bstat{background:rgba(255,255,255,.78);color:#2a1d35;border-color:rgba(42,29,53,.16)}
 .brainstage.lt .bstat.warn{background:rgba(227,160,8,.18);border-color:rgba(184,121,27,.55);color:#7a5200}
 .brainstage.lt .bstat.bad{background:rgba(255,59,48,.12);border-color:rgba(192,57,43,.5);color:#a8281c}
 .brainstage.lt .bstat.warn i{background:var(--b-amber)}
+.brainstage.lt .bstat.off{background:rgba(123,128,152,.14);border-color:rgba(107,112,136,.45);color:#4b5068}
+.brainstage.lt .bstat.off i{background:#7b8098}
 .brainstage.lt .btools button{color:#2a1d35;background:rgba(255,255,255,.78);border-color:rgba(42,29,53,.16)}
 .brainstage.lt .btools button:hover{background:#fff}
 .brainstage.lt .blegend{color:#4b3f58}
@@ -3734,7 +3748,7 @@ document.addEventListener("click", (e) => {
      yellow — needs a look (a queue waiting, an ID check pending); added 3 Nov 2026:
               "any thing that needs a look at should beep yellow";
      red   — damaged (a dispute, money paid but never scanned, notifications
-             that gave up, the database not answering, an app rejected).
+             that gave up, an app rejected; the database being offline is shown grey and is not damage).
    The four apps cannot be read from here, so brain-stores.json (next to this
    page, written by hand from App Store Connect and Play Console) says where
    each one is, and the panel shows how old that is.
@@ -3752,6 +3766,18 @@ document.addEventListener("click", (e) => {
    opens the same panel. Visitor-supplied text never reaches this page, but
    everything shown goes through esc() anyway. */
 const BRAIN_RED = "#ff3b30", BRAIN_AMBER = "#ffd60a", BRAIN_PINK = "#ff5f96";   // BRAIN_AMBER is the yellow
+/* The Oma logo for the middle dot: the pink tile with the dark ring (as oma-logo.svg) for the light stage, and the
+   black tile with the pink ring (as icon-192-dark.png) for the dark stage. Inline, so it needs no extra request. */
+const BRAIN_LOGO = (() => {
+  const mk = (tile, ring) => "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>'
+    + '<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fba"/><stop offset=".55" stop-color="#f0518d"/><stop offset="1" stop-color="#e0447f"/></linearGradient>'
+    + '<mask id="o"><rect width="1024" height="1024" fill="#000"/><ellipse cx="512" cy="512" rx="246" ry="451" fill="#fff" transform="rotate(-15 512 512)"/>'
+    + '<ellipse cx="512" cy="512" rx="133" ry="384" fill="#000"/></mask></defs>'
+    + '<rect width="1024" height="1024" rx="297" fill="' + tile + '"/>'
+    + '<g transform="translate(512 512) scale(.56) translate(-512 -512)"><rect width="1024" height="1024" fill="' + ring + '" mask="url(#o)"/></g></svg>');
+  return { light: mk("url(#t)", "#0b0910"), dark: mk("#000", "#ff5da3") };
+})();
 /* Dot and line colours for the dark stage and the light one. brainPal() picks by BRAIN.light, so a
    colour accessor handed to the graph once keeps working after the theme flips (it is re-applied). */
 const BRAIN_PAL = {
@@ -3786,7 +3812,7 @@ const BRAIN_NODES = [
     desc: "Things that are waiting for a person. A dot lights up amber when its number is above zero." },
 
   { id: "database", g: "part", name: "Database", page: "dashboard",
-    desc: "Supabase: every account, booking and balance. This dot is red if the dashboard cannot get an answer from it." },
+    desc: "Supabase: every account, booking and balance. If the dashboard cannot get an answer from it, this dot goes grey and says Offline (that is not counted as damage), and it keeps the last information it had before it went offline." },
   { id: "bookings", g: "part", name: "Bookings", page: "bookings",
     desc: "Customers booking a nail tech, from choosing a time to the appointment being scanned." },
   { id: "payments", g: "part", name: "Card payments", page: "finances",
@@ -3895,6 +3921,7 @@ const BRAIN = {
   nodes: BRAIN_NODES.map((n) => Object.assign({ st: "none", line: "", facts: [], val: n.core ? 18 : n.hub ? 9 : n.g === "part" ? 5 : 3.5 }, n)),
   links: [], byId: {}, nbr: {}, D: null, stores: null, storesAt: 0,
   g: null, els: {}, sel: null, raf: 0, touched: false, spin: true, libFail: false, light: null,
+  dbLast: null,   // what the Database dot said the last time the database answered (see brainDbSave)
 };
 BRAIN.nodes.forEach((n) => { BRAIN.byId[n.id] = n; BRAIN.nbr[n.id] = []; });
 (function () {
@@ -3912,6 +3939,23 @@ const brainOn = () => {
   const p = document.querySelector('.page[data-page="brain"]');
   return !!p && p.classList.contains("on");
 };
+
+/* 8 Dec 2026: the database being offline is not damage, so its dot does not glow or pulse red any more. It goes grey,
+   says "Offline", and keeps what it said the last time the database answered. That last reading is saved here in
+   memory and on this device (localStorage, so it survives a reload while the database is down). */
+const BRAIN_DB_KEY = "oma_brain_db_last";
+function brainDbSave(rec) {
+  BRAIN.dbLast = rec;
+  try { localStorage.setItem(BRAIN_DB_KEY, JSON.stringify(rec)); } catch (e) { /* no storage here: it is still kept until the page closes */ }
+}
+function brainDbLast() {
+  if (BRAIN.dbLast) return BRAIN.dbLast;
+  try {
+    const r = JSON.parse(localStorage.getItem(BRAIN_DB_KEY) || "null");
+    if (r && typeof r.line === "string" && Number(r.at) > 0) BRAIN.dbLast = r;
+  } catch (e) { /* nothing saved yet */ }
+  return BRAIN.dbLast;
+}
 
 /* ── what each dot says, from the numbers the dashboard already has ── */
 function brainCompute(D) {
@@ -3937,11 +3981,25 @@ function brainCompute(D) {
   let care = null;
   try { if (typeof careOff !== "undefined" && careOff) care = -1; else if (Array.isArray(careRows)) care = careRows.filter((r) => r.unread > 0).length; } catch (e) { /* care code not reached yet */ }
   const down = D.ok === false;
-  const blind = "Cannot check while the database is not answering.";
+  const blind = "Cannot check while the database is offline.";
 
-  if (down) put("database", "bad", "Not answering: " + (D.err || "no reply"), [f("Last tried", D.at ? ago(new Date(D.at).toISOString()) : "just now")]);
-  else if (D.ms > 6000) put("database", "warn", "Slow: answered in " + (D.ms / 1000).toFixed(1) + " s", [f("Last checked", "a moment ago")]);
-  else put("database", "ok", "Answering in " + n0(D.ms) + " ms", [f("Checked", "every minute while this page is open")]);
+  if (down) {
+    const last = brainDbLast();
+    put("database", "off",
+      last ? "Offline · last known: " + last.line : "Offline · nothing saved from before",
+      [f("Status", "Offline"),
+       last ? f("Last information before it went offline", last.line) : null,
+       last ? f("That was", ago(new Date(last.at).toISOString())) : null,
+       f("Last tried", D.at ? ago(new Date(D.at).toISOString()) : "just now"),
+       f("What it said", D.err || "no reply")]);
+  } else {
+    const slow = n0(D.ms) > 6000;
+    const line = slow ? "Slow: answered in " + (D.ms / 1000).toFixed(1) + " s" : "Answering in " + n0(D.ms) + " ms";
+    put("database", slow ? "warn" : "ok", line, [f(slow ? "Last checked" : "Checked", slow ? "a moment ago" : "every minute while this page is open")]);
+    // Keep this reading for the day it goes offline (not on every refresh: only when it changes, or every 30 s).
+    const kept = brainDbLast(), at = Number(D.at) || Date.now();
+    if (!kept || kept.line !== line || at - kept.at > 30000) brainDbSave({ line, s: slow ? "warn" : "ok", at });
+  }
 
   const stuck = (id, s, line, facts) => put(id, down ? "none" : s, down ? blind : line, down ? [] : facts);
 
@@ -4028,11 +4086,12 @@ function brainCompute(D) {
   // Cluster centres say how their members are doing.
   const bad = BRAIN.nodes.filter((n) => n.g === "part" && !n.hub && S[n.id] && S[n.id].s === "bad").length;
   const warn = BRAIN.nodes.filter((n) => n.g === "part" && !n.hub && S[n.id] && S[n.id].s === "warn").length;
-  put("c_part", bad ? "bad" : warn ? "warn" : "ok", bad ? bad + " damaged" + (warn ? " · " + warn + " need a look" : "") : warn ? warn + " need a look" : "Everything working", []);
+  const dbOff = !!(S.database && S.database.s === "off");   // offline is shown grey: it is not counted as damage
+  put("c_part", bad ? "bad" : warn ? "warn" : dbOff ? "none" : "ok", bad ? bad + " damaged" + (warn ? " · " + warn + " need a look" : "") : warn ? warn + " need a look" : dbOff ? "Database offline" : "Everything working", []);
   put("c_people", "info", "", []); put("c_money", "info", "", []);
   const wk = BRAIN.nodes.filter((n) => n.g === "work" && !n.hub && S[n.id].s === "warn").length;
   put("c_work", wk ? "warn" : "none", wk ? wk + " kinds of work waiting" : "Nothing waiting", []);
-  put("oma", bad ? "bad" : warn || wk ? "warn" : "ok", bad ? bad + " part" + (bad === 1 ? "" : "s") + " damaged" : warn || wk ? "Working, with things to look at" : "Everything working", []);
+  put("oma", bad ? "bad" : warn || wk ? "warn" : dbOff ? "none" : "ok", bad ? bad + " part" + (bad === 1 ? "" : "s") + " damaged" : warn || wk ? "Working, with things to look at" : dbOff ? "Database offline" : "Everything working", []);
   // Say what was ticked off, so a quiet dot never hides a number she has seen.
   tickedOff.forEach((x) => x.nodes.forEach((id) => { if (S[id]) S[id].facts.push(["Ticked off", x.n + " " + x.words]); }));
   return S;
@@ -4044,6 +4103,7 @@ const brainRgba = (hex, a) => {
   return "rgba(" + (v >> 16) + "," + ((v >> 8) & 255) + "," + (v & 255) + "," + a + ")";
 };
 const brainColor = (n) => {
+  if (n.core) return "rgba(0,0,0,0)";   // the Oma logo (the .blogo picture in its label) sits over this dot, so the ball itself is left clear
   const c = brainBase(n);
   return brainDimmed(n.id) ? brainRgba(c, 0.2) : c;
 };
@@ -4051,7 +4111,7 @@ const brainPal = () => (BRAIN.light === true ? BRAIN_PAL.light : BRAIN_PAL.dark)
 const brainBase = (n) => {
   const P = brainPal();
   return n.g === "part" && !n.core
-    ? (n.st === "bad" ? BRAIN_RED : n.st === "warn" ? P.amber : P.pink)
+    ? (n.st === "bad" ? BRAIN_RED : n.st === "warn" ? P.amber : n.st === "off" ? P.grey : P.pink)
     : n.g === "work" && !n.hub ? (n.st === "warn" ? P.amber : P.grey)
     : n.core ? (n.st === "bad" ? BRAIN_RED : P.core)
     : n.g === "people" ? P.violet : n.g === "money" ? P.money : P.grey;
@@ -4346,10 +4406,11 @@ function brainRefresh() {
     : warn.length ? warn.map((n) => n.name).join(", ") + (warn.length === 1 ? " needs a look" : " need a look") : "";
 
   const stat = document.getElementById("brainStat");
-  stat.className = "bstat" + (bad.length ? " bad" : warn.length ? " warn" : "");
+  const off = parts.filter((n) => n.st === "off");
+  stat.className = "bstat" + (bad.length ? " bad" : warn.length ? " warn" : off.length ? " off" : "");
   stat.lastChild.textContent = bad.length
     ? bad.length + " damaged: " + bad.map((n) => n.name).join(", ")
-    : warn.length ? "Working · " + warn.length + " need a look" : "Everything working";
+    : warn.length ? "Working · " + warn.length + " need a look" : off.length ? off.map((n) => n.name).join(", ") + " offline" : "Everything working";
 
   document.getElementById("brainScope").innerHTML =
     "Checked from the dashboard’s own numbers, about every minute while this page is open: the database, bookings, escrow, payouts, "
@@ -4364,7 +4425,10 @@ function brainRefresh() {
   brainList();
   BRAIN.nodes.forEach((n) => {
     const el = BRAIN.els[n.id];
-    if (el) el.className = brainLabelClass(n);
+    if (!el) return;
+    el.className = brainLabelClass(n);
+    const t = el.querySelector(".t"), want = n.st === "off" && n.g === "part" ? n.name + " · Offline" : n.name;
+    if (t && t.textContent !== want) t.textContent = want;
   });
   if (BRAIN.g) {
     BRAIN.g.nodeColor(BRAIN.g.nodeColor());
@@ -4376,7 +4440,8 @@ function brainRefresh() {
 }
 
 function brainLabelClass(n) {
-  return "bl" + (n.core ? " core" : n.hub ? " hub" : "") + (n.st === "bad" && n.g === "part" ? " bad" : n.st === "warn" ? " warn" : "")
+  return "bl" + (n.core ? " core" : n.hub ? " hub" : "") + (n.st === "bad" && n.g === "part" ? " bad" : n.st === "warn" ? " warn" : n.st === "off" && n.g === "part" ? " off" : "")
+    + (n.core && n.st === "bad" ? " cbad" : "")
     + (n.st === "warn" && !n.hub && !n.core ? " beepy" : "")
     + (BRAIN.sel === n.id ? " sel" : "");
 }
@@ -4585,7 +4650,7 @@ async function brainEnter() {
     BRAIN.g = g;
 
     const lay = document.getElementById("brainLabels");
-    lay.innerHTML = BRAIN.nodes.map((n) => `<div class="${brainLabelClass(n)}" data-id="${esc(n.id)}"><i class="bring"></i><span class="t">${esc(n.name)}</span></div>`).join("");
+    lay.innerHTML = BRAIN.nodes.map((n) => `<div class="${brainLabelClass(n)}" data-id="${esc(n.id)}"><i class="bring"></i>${n.core ? `<img class="blogo lt" alt="" src="${BRAIN_LOGO.light}"><img class="blogo dk" alt="" src="${BRAIN_LOGO.dark}">` : ""}<span class="t">${esc(n.name)}</span></div>`).join("");
     lay.querySelectorAll(".bl").forEach((el) => { BRAIN.els[el.dataset.id] = el; });
     brainRefresh();
     brainLoop();
@@ -4626,7 +4691,17 @@ function brainLoop() {
       a = Math.max(0.1, a);
       if (BRAIN.sel) a = n.id === BRAIN.sel || !brainDimmed(n.id) ? Math.max(a, 0.85) : 0.12;
       else if (n.st === "bad" && n.g === "part") a = Math.max(a, 0.8);
-      el.style.opacity = a.toFixed(2);
+      if (n.core) {
+        // The Oma logo is a little wider than the ball it covers (so it grows and shrinks with the camera, and never gets too small to read) and is never
+        // faded for being in the middle of the picture; the name under it still fades like every other label.
+        const R0 = Math.cbrt(n.val || 18) * 3;   // the ball's radius: nodeVal 18, nodeRelSize 3
+        const q = g.graph2ScreenCoords(n.x + e[0] * R0, n.y + e[1] * R0, n.z + e[2] * R0);
+        const side = Math.max(34, Math.min(190, 2.3 * Math.hypot(q.x - c.x, q.y - c.y)));
+        if (Math.abs((n.lg || 0) - side) > 0.4) { n.lg = side; el.style.setProperty("--lg", side.toFixed(1) + "px"); }
+        const solid = BRAIN.sel ? a : 1;
+        el.style.opacity = solid.toFixed(2);
+        el.style.setProperty("--ta", (a / solid).toFixed(2));
+      } else el.style.opacity = a.toFixed(2);
       el.style.zIndex = Math.round(1000 - depth);
     }
     BRAIN.raf = requestAnimationFrame(tick);
