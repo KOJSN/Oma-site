@@ -1,4 +1,4 @@
-/* Oma service worker — build f26aa21ffd
+/* Oma service worker — build 8dff3c3c3c
    Lives at the root of omanails.com, next to app.html.
 
    This is NOT the pwa/ one. That worker was written for a folder whose shell
@@ -14,7 +14,7 @@
    the next launch is current — nobody is ever more than one launch behind, and
    nobody is ever stuck. */
 
-const CACHE = "omatech-f26aa21ffd";
+const CACHE = "omatech-8dff3c3c3c";
 const SHELL = "/techapp.html";
 /* "/" is in here so the landing page survives offline too. It could be left
    out and the site would still work online — but a worker that caches the app
