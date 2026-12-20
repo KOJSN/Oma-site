@@ -10,7 +10,7 @@
    rather than being written into the app, so changing the prize is one
    UPDATE and not a rebuild.                                            */
 
-let PTS = null, PBOARD = null, PROLE = "tech", PBUSY = false;
+let PTS = null, PBOARD = null, PROLE = "tech", PBUSY = false, STREAK = null;
 
 /* The share link carries the code, because reading six characters down a
    phone is how a referral quietly stops happening. Stashed at load and used
@@ -48,6 +48,8 @@ async function loadPoints() {
   try {
     PTS = await API.myPoints();
     PBOARD = await API.leaderboard(PROLE, 20);
+    // Optional: older servers do not have the streak yet, and the page works without it.
+    try { STREAK = await API.myStreak(); } catch (e) { STREAK = null; }
   } catch (e) {
     PTS = PTS || { error: e.message };
   }
@@ -94,6 +96,46 @@ function codeCard(p) {
       </div>` : ""}`;
 }
 
+
+/* ══ nail streak ═════════════════════════════════════
+   2 finished appointments in a month keeps a customer's streak. Every number
+   comes from api_my_streak; nothing is counted here.                       */
+function streakCard(s) {
+  const more = (n) => n === 1 ? "1 more appointment" : n + " more appointments";
+  const title = s.streak > 0 ? s.streak + "-month streak" : "Start a nail streak";
+  const line = s.done ? `${s.month_label}: ${s.this_month} of ${s.goal} done. You are on track.`
+    : s.streak > 0 ? `${more(s.need)} in ${s.month_label} keeps it going. ${s.days_left} days left.`
+    : s.this_month > 0 ? `${s.this_month} of ${s.goal} done in ${s.month_label}. ${more(s.need)} starts your streak.`
+    : `Get your nails done ${s.goal} times in a month to start a streak.`;
+  const months = (s.months || []).map((m, i, a) => {
+    const cur = i === a.length - 1;
+    const ring = m.ok ? "var(--pink)" : cur ? "rgba(240,81,141,.5)" : "rgba(120,120,120,.25)";
+    return `<div style="text-align:center">
+      <div style="width:32px;height:32px;border-radius:50%;border:1.5px solid ${ring};
+                  background:${m.ok ? "var(--pink)" : "transparent"};color:${m.ok ? "#fff" : "var(--sub)"};
+                  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">${
+        m.ok ? "&#10003;" : (m.n > 0 ? esc(m.n + "/" + s.goal) : "")}</div>
+      <div class="tiny" style="margin-top:4px;${cur ? "font-weight:700" : "opacity:.7"}">${esc(m.label)}</div></div>`;
+  }).join("");
+  const earned = (s.badges || []).filter((b) => b.earned).map((b) =>
+    `<span class="tag good" style="background:rgba(240,81,141,.12);color:var(--pink)">${esc(b.name)}</span>`).join(" ");
+  const nxt = s.next_badge
+    ? `<span class="small sub">Next: ${esc(s.next_badge.name)} in ${s.next_badge.left} month${s.next_badge.left === 1 ? "" : "s"}</span>` : "";
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:44px;height:44px;border-radius:50%;background:rgba(240,81,141,.12);display:flex;
+                  align-items:center;justify-content:center;font-size:22px">&#128293;</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:17px;font-weight:800;letter-spacing:-.02em">${esc(title)}</div>
+        <div class="small sub" style="margin-top:2px">${esc(line)}</div>
+      </div>
+    </div>
+    ${months ? `<div style="display:flex;justify-content:space-between;margin-top:14px">${months}</div>` : ""}
+    ${(earned || nxt) ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px">${earned} ${nxt}</div>` : ""}
+  </div>`;
+}
+
 function vPoints() {
   // First paint has nothing yet; the fetch repaints when it lands.
   if (!PTS) { loadPoints(); }
@@ -105,6 +147,8 @@ function vPoints() {
   return `
   ${head("O points")}
   <div class="pad">
+
+    ${(STREAK && p.role !== "tech") ? streakCard(STREAK) : ""}
 
     ${!live ? (p.next_season ? `
       <!-- The gathering year. She is here before anybody has heard of Oma,

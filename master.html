@@ -2328,6 +2328,7 @@ async function refreshPeople() {
     setVisits(visits);
     setAvailable(avail);
     if (lastOverview) drawUserTiles(lastOverview, visits);
+    loadStreaks();
     drawGlobe(globe);
     drawPeople(people);
     if (folk) folk.scrollLeft = x;
@@ -3517,6 +3518,17 @@ function visitCell(p) {
    overview number is never replaced behind its back: until that SQL is run
    the card keeps showing everyone who signed up and says so. */
 let availData = null, lastOverview = null;
+/* Nail streaks: customers who got 2 finished appointments in a month, months in
+   a row. Comes from api_admin_streaks ("Customer nail streak" in Supabase); until
+   that SQL is run the dashboard says so and nothing else changes. */
+let streakData = null;
+function setStreaks(s) { streakData = s && Number.isFinite(Number(s.customers)) ? s : null; }
+async function loadStreaks() {
+  const t = token();
+  if (!t) return;
+  try { setStreaks(await rpc("api_admin_streaks", { p_token: t })); } catch (e) { setStreaks(null); }
+  if (lastOverview) drawUserTiles(lastOverview, visitsData);
+}
 function setAvailable(a) {
   availData = a && Number.isFinite(Number(a.available)) ? a : null;
 }
@@ -3545,6 +3557,10 @@ function drawUserTiles(o, v) {
     tiles.push(tile("Total visits", "—", "not loaded yet"));
     cap.innerHTML = "Visits are not loaded yet &mdash; run <b>Visits count</b> in Supabase.";
   }
+  if (streakData) {
+    tiles.push(tile("Nail streaks", num(streakData.on_streak),
+      num(streakData.at_risk) + " at risk · best " + num(streakData.best_ever) + " months"));
+  }
   el.innerHTML = tiles.join("");
   if (av) {
     const all = Number(av.available) + Number(av.deleted || 0) + Number(av.banned || 0);
@@ -3554,6 +3570,13 @@ function drawUserTiles(o, v) {
   } else {
     cap.innerHTML += (cap.textContent ? " " : "")
       + "This card counts everyone who ever signed up &mdash; run <b>Available users</b> in Supabase to count only the accounts still available.";
+  }
+  if (streakData) {
+    const top = (streakData.top || []).slice(0, 5).map((r) => esc(r.name) + " " + num(r.streak)).join(", ");
+    cap.innerHTML += " Nail streaks: customers with " + num(streakData.goal) + " finished appointments a month, months in a row; "
+      + num(streakData.customers) + " customers have finished one in the past year." + (top ? " Longest now: " + top + "." : "");
+  } else {
+    cap.innerHTML += " Run <b>Customer nail streak</b> in Supabase to count customers&rsquo; nail streaks.";
   }
 }
 
@@ -5353,6 +5376,7 @@ async function load() {
     setAvailable(avail);
     drawPeople(folk);
     drawUserTiles(o, visits);
+    loadStreaks();
     drawPayouts(payouts);
     loadPayouts();
 
