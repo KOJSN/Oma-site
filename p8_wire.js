@@ -564,13 +564,13 @@ document.getElementById("shell").addEventListener("click", e => {
       return API.bookAtHome(PICKED.techId, at.getTime(), PICKED.ids,
                             HOME.pos.lat, HOME.pos.lng, HOME.addr,
                             (DB.me && DB.me.area) || null, null, shape)
-        .then(b => nav("pay", b.id))
+        .then(b => goPayOrTicket(b))
         .catch(err => { el.disabled = false; toast(err.message); });
     }
 
     el.disabled = true;
     return API.book(PICKED.techId, at.getTime(), PICKED.ids, null, shape)
-      .then(b => nav("pay", b.id))
+      .then(b => goPayOrTicket(b))
       .catch(err => { el.disabled = false; toast(err.message); });
   }
 
@@ -596,6 +596,23 @@ document.getElementById("shell").addEventListener("click", e => {
     }).catch(err => toast(err.message));
   }
   if (a === "go-pay") return nav("pay", id);
+  // 21 Dec 2026: a gift code from Oma (promo-grants.sql)
+  if (a === "gift-code") {
+    const inp = document.getElementById("giftCode");
+    const code = ((inp && inp.value) || "").trim();
+    if (code.length < 4) return toast("Type the code first.");
+    el.disabled = true;
+    return API.redeemPromo(code).then((r) => {
+      el.disabled = false;
+      if (r && r.ok === false) return toast(r.error || "That code did not work.");
+      if (inp) inp.value = "";
+      toast("Gift added. It comes off by itself when you book.");
+      return loadPromos();
+    }).catch((err) => {
+      el.disabled = false;
+      toast(/could not find|schema cache/i.test(err.message || "") ? "This is not switched on yet." : err.message);
+    });
+  }
 
   // 9 Oct 2026: the nail tech waited and the client never came.
   if (a === "noshow") {

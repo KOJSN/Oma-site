@@ -100,6 +100,7 @@ function vBookingsLive() {
     const up = upcoming(all), old = earlier(all);
     fillHost(`
       <div class="pad stack gap12">
+        <div id="giftSlot" class="stack gap12" data-code="1"></div>
         <div id="rateNudge"></div>
         ${up.length ? `<div class="lbl">Coming up</div>${up.map(bookingRow).join("")}`
                     : emptyCard("Nothing booked yet",
@@ -109,6 +110,7 @@ function vBookingsLive() {
     // Filled in afterwards and quietly: an appointment waiting to be rated is
     // worth offering, and never worth delaying the list she came to see.
     reviewNudge();
+    loadPromos();
   });
   return head("Bookings", "Everything you have booked") + host();
 }

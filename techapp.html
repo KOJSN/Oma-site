@@ -26,7 +26,7 @@
      correctly by its own rules, to launch the customer app. /techapp-manifest.webmanifest
      is stamped per build below — customer gets manifest.webmanifest
      (start_url /app.html), tech gets techapp-manifest.webmanifest
-     (start_url /techapp.html) — same fix shape as f26aa21ffd/tech. -->
+     (start_url /techapp.html) — same fix shape as a9acd5effb/tech. -->
 <link rel="manifest" href="/techapp-manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1466,7 +1466,7 @@ const RULES = {"version":"0.1.0","updated":"2026-08-24","notes":["Shipped as dat
    value into site/sw.js, so "is the phone running what I just uploaded" stops
    being a guess: Settings shows this, the first line of /sw.js shows the same
    value, and they only agree when both files were uploaded together. */
-const BUILD_ID = "f26aa21ffd";
+const BUILD_ID = "a9acd5effb";
 
 /* 22 Sep 2026, Kamsy: "release the tech app separately first." Same bundle,
    same p*.js files, same everything — build.py substitutes this to "tech"
@@ -4451,6 +4451,9 @@ const API = (() => {
     deleteAccount: ()                     => live() ? rpc("api_delete_account") : MOCK.deleteAccount(),
     accountBlockers: ()                   => live() ? rpc("api_my_account_blockers") : MOCK.accountBlockers(),
     myPoints:      ()                       => live() ? rpc("api_my_points") : MOCK.myPoints(),
+    // 21 Dec 2026: gifts from Oma (promo-grants.sql). Not in practice mode.
+    myPromos:      ()                       => live() ? rpc("api_my_promos") : Promise.resolve([]),
+    redeemPromo:   (code)                   => live() ? rpc("api_redeem_promo", { p_code: code }) : Promise.reject(new Error("Sign in to use a code.")),
     leaderboard:   (role, limit)            => live() ? rpc("api_leaderboard", { p_role: role || "tech", p_limit: limit || 20 }) : MOCK.leaderboard(role, limit),
     myReferralCode:()                       => live() ? rpc("api_my_referral_code") : MOCK.myReferralCode(),
     useReferral:   (code)                   => live() ? rpc("api_use_referral", { p_code: code }) : MOCK.useReferral(code),
@@ -8605,9 +8608,11 @@ function vTimeLive() {
     [...document.querySelectorAll("#dayChips .chip")].forEach((c, i) => c.classList.toggle("on", i === first));
     paintSlotGrid(days[first].getTime());
   });
+  setTimeout(loadPromos, 0);   // after this page is on screen
   return `
   ${head("Pick a time", PICKED.name)}
   <div class="pad">
+    <div id="giftSlot" class="stack gap12" data-code="0"></div>
     ${homeBlock(PICKED.terms)}
     <div class="chips" id="dayChips">
       ${days.map((d, i) => `<button class="chip${i === 0 ? " on" : ""}" data-a="mday"
@@ -8618,6 +8623,53 @@ function vTimeLive() {
       account we show you next. The slot is held for you until then. A
       <b>${kobo(BOOKING_FEE_KOBO)} booking fee</b> is added at checkout. It is not refundable.</div></div>
   </div>`;
+}
+
+/* ── gifts from Oma, 21 Dec 2026 (promo-grants.sql) ─────────────────────
+   A gift is a percent off her next booking, or free nails. The database applies it
+   when she books, so every price she sees is already the price she pays.
+   A FREE booking is already paid when the booking call returns: there is nothing to
+   transfer, so she goes straight to her ticket (pay-init would answer "already paid"). */
+let PROMOS = [];
+const PROMO_OFF = {};
+function giftWords(p) {
+  return p.kind === "free" ? "Your next set is free"
+    : p.percent + "% off your next booking" + (p.max_off_kobo ? ", up to " + kobo(p.max_off_kobo) : "");
+}
+function giftBox(withCode) {
+  const rows = (PROMOS || []).map((p) => `
+    <div class="note pink"><div><b>${esc(giftWords(p))}</b><br>
+      A gift from Oma. It comes off by itself when you book${p.in_use
+        ? ". It is on a booking waiting for payment right now." : "."}</div></div>`).join("");
+  const code = withCode ? `
+    <div class="card">
+      <div style="font-size:15px;font-weight:700">Have a gift code?</div>
+      <div class="btnrow mt8">
+        <input id="giftCode" placeholder="OMA-XXXXX-XXXXX" autocapitalize="characters" maxlength="20"
+               style="flex:1;text-transform:uppercase;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace">
+        <button class="btn sm" data-a="gift-code">Use it</button>
+      </div>
+    </div>` : "";
+  return rows + code;
+}
+function paintGift() {
+  const slot = document.getElementById("giftSlot");
+  if (slot) slot.innerHTML = giftBox(slot.dataset.code === "1");
+}
+async function loadPromos() {
+  try { PROMOS = API.signedIn() ? ((await API.myPromos()) || []) : []; }
+  catch (e) { PROMOS = []; }   // an older database has no gifts yet: the page works without them
+  paintGift();
+}
+function goPayOrTicket(b) {
+  if (b && Number(b.promo_off_kobo) > 0) PROMO_OFF[b.id] = Number(b.promo_off_kobo);
+  if (b && b.promo_free) {
+    toast("Booked. This one is a gift from Oma.");
+    nav("ticket", b.id);
+    if (typeof offerPushAfterBooking === "function") offerPushAfterBooking();
+    return;
+  }
+  nav("pay", b.id);
 }
 
 /* ── 24 pay ───────────────────────────────────────────── */
@@ -8646,6 +8698,8 @@ function vPay(bookingId) {
           <button class="btn ghost sm" data-a="copy-acct"
                   data-v="${esc(pay.account_number)}">Copy account number</button>
         </div></div>
+
+        ${PROMO_OFF[bookingId] ? `<div class="note pink"><div><b>${kobo(PROMO_OFF[bookingId])} off</b> is already taken off. A gift from Oma.</div></div>` : ""}
 
         <div class="note pink" id="payClock"><div></div></div>
 
@@ -8738,6 +8792,8 @@ function ticketFace(b) {
     <div class="kv"><span class="k">To pay</span><span class="v" style="font-size:19px">${kobo(Number(b.total_kobo) + BOOKING_FEE_KOBO)}</span></div>` : `
     <div class="kv" style="padding-top:12px;border-top:1px solid var(--line)">
       <span class="k">Appointment</span><span class="v" style="font-size:19px">${kobo(b.total_kobo)}</span></div>`}
+    ${b.promo_free ? `<div class="kv"><span class="k">Gift from Oma</span><span class="v">Free nails</span></div>`
+      : Number(b.promo_off_kobo) > 0 ? `<div class="kv"><span class="k">Gift from Oma</span><span class="v">${kobo(b.promo_off_kobo)} off</span></div>` : ""}
   </div></div>`;
 }
 
@@ -9519,6 +9575,7 @@ function vBookingsLive() {
     const up = upcoming(all), old = earlier(all);
     fillHost(`
       <div class="pad stack gap12">
+        <div id="giftSlot" class="stack gap12" data-code="1"></div>
         <div id="rateNudge"></div>
         ${up.length ? `<div class="lbl">Coming up</div>${up.map(bookingRow).join("")}`
                     : emptyCard("Nothing booked yet",
@@ -9528,6 +9585,7 @@ function vBookingsLive() {
     // Filled in afterwards and quietly: an appointment waiting to be rated is
     // worth offering, and never worth delaying the list she came to see.
     reviewNudge();
+    loadPromos();
   });
   return head("Bookings", "Everything you have booked") + host();
 }
@@ -13166,7 +13224,7 @@ async function inAccept(id, el) {
     const b = inRow(await inCall("api_inspo_accept", { p_request: id, p_starts: at.toISOString(), p_address: addr || null, p_area: null }));
     if (!b.id) throw new Error("Oma did not return your appointment. Check Bookings before trying again.");
     IN.pickAt = ""; IN.pickAddr = "";
-    nav("pay", b.id);
+    goPayOrTicket(b);
   } catch (e) {
     el.disabled = false;
     toast(e && e.message ? e.message : "That did not work.");
@@ -14129,13 +14187,13 @@ document.getElementById("shell").addEventListener("click", e => {
       return API.bookAtHome(PICKED.techId, at.getTime(), PICKED.ids,
                             HOME.pos.lat, HOME.pos.lng, HOME.addr,
                             (DB.me && DB.me.area) || null, null, shape)
-        .then(b => nav("pay", b.id))
+        .then(b => goPayOrTicket(b))
         .catch(err => { el.disabled = false; toast(err.message); });
     }
 
     el.disabled = true;
     return API.book(PICKED.techId, at.getTime(), PICKED.ids, null, shape)
-      .then(b => nav("pay", b.id))
+      .then(b => goPayOrTicket(b))
       .catch(err => { el.disabled = false; toast(err.message); });
   }
 
@@ -14161,6 +14219,23 @@ document.getElementById("shell").addEventListener("click", e => {
     }).catch(err => toast(err.message));
   }
   if (a === "go-pay") return nav("pay", id);
+  // 21 Dec 2026: a gift code from Oma (promo-grants.sql)
+  if (a === "gift-code") {
+    const inp = document.getElementById("giftCode");
+    const code = ((inp && inp.value) || "").trim();
+    if (code.length < 4) return toast("Type the code first.");
+    el.disabled = true;
+    return API.redeemPromo(code).then((r) => {
+      el.disabled = false;
+      if (r && r.ok === false) return toast(r.error || "That code did not work.");
+      if (inp) inp.value = "";
+      toast("Gift added. It comes off by itself when you book.");
+      return loadPromos();
+    }).catch((err) => {
+      el.disabled = false;
+      toast(/could not find|schema cache/i.test(err.message || "") ? "This is not switched on yet." : err.message);
+    });
+  }
 
   // 9 Oct 2026: the nail tech waited and the client never came.
   if (a === "noshow") {

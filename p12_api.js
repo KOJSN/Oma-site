@@ -738,6 +738,9 @@ const API = (() => {
     deleteAccount: ()                     => live() ? rpc("api_delete_account") : MOCK.deleteAccount(),
     accountBlockers: ()                   => live() ? rpc("api_my_account_blockers") : MOCK.accountBlockers(),
     myPoints:      ()                       => live() ? rpc("api_my_points") : MOCK.myPoints(),
+    // 21 Dec 2026: gifts from Oma (promo-grants.sql). Not in practice mode.
+    myPromos:      ()                       => live() ? rpc("api_my_promos") : Promise.resolve([]),
+    redeemPromo:   (code)                   => live() ? rpc("api_redeem_promo", { p_code: code }) : Promise.reject(new Error("Sign in to use a code.")),
     leaderboard:   (role, limit)            => live() ? rpc("api_leaderboard", { p_role: role || "tech", p_limit: limit || 20 }) : MOCK.leaderboard(role, limit),
     myReferralCode:()                       => live() ? rpc("api_my_referral_code") : MOCK.myReferralCode(),
     useReferral:   (code)                   => live() ? rpc("api_use_referral", { p_code: code }) : MOCK.useReferral(code),
