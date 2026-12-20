@@ -738,6 +738,7 @@ const API = (() => {
     deleteAccount: ()                     => live() ? rpc("api_delete_account") : MOCK.deleteAccount(),
     accountBlockers: ()                   => live() ? rpc("api_my_account_blockers") : MOCK.accountBlockers(),
     myPoints:      ()                       => live() ? rpc("api_my_points") : MOCK.myPoints(),
+    myStreak:      ()                       => live() ? rpc("api_my_streak") : MOCK.myStreak(),
     leaderboard:   (role, limit)            => live() ? rpc("api_leaderboard", { p_role: role || "tech", p_limit: limit || 20 }) : MOCK.leaderboard(role, limit),
     myReferralCode:()                       => live() ? rpc("api_my_referral_code") : MOCK.myReferralCode(),
     useReferral:   (code)                   => live() ? rpc("api_use_referral", { p_code: code }) : MOCK.useReferral(code),
@@ -1825,6 +1826,8 @@ const API = (() => {
                  tech_prize_kobo: 0, customer_prize_kobo: 0,
                  next_season: null, next_starts_at: null, lines: [] };
       },
+      myStreak: async () => ({ goal: 2, streak: 0, best: 0, this_month: 0, need: 2, done: false, at_risk: false,
+                               days_left: 0, month_label: "", months: [], badges: [], next_badge: null }),
       leaderboard: async () => [],
       myReferralCode: async () => {
         const s = load(); s.opoints = s.opoints || { code: null, used: false, milli: 0 };
