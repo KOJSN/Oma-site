@@ -561,9 +561,11 @@ function vTimeLive() {
     [...document.querySelectorAll("#dayChips .chip")].forEach((c, i) => c.classList.toggle("on", i === first));
     paintSlotGrid(days[first].getTime());
   });
+  setTimeout(loadPromos, 0);   // after this page is on screen
   return `
   ${head("Pick a time", PICKED.name)}
   <div class="pad">
+    <div id="giftSlot" class="stack gap12" data-code="0"></div>
     ${homeBlock(PICKED.terms)}
     <div class="chips" id="dayChips">
       ${days.map((d, i) => `<button class="chip${i === 0 ? " on" : ""}" data-a="mday"
@@ -574,6 +576,53 @@ function vTimeLive() {
       account we show you next. The slot is held for you until then. A
       <b>${kobo(BOOKING_FEE_KOBO)} booking fee</b> is added at checkout. It is not refundable.</div></div>
   </div>`;
+}
+
+/* ── gifts from Oma, 21 Dec 2026 (promo-grants.sql) ─────────────────────
+   A gift is a percent off her next booking, or free nails. The database applies it
+   when she books, so every price she sees is already the price she pays.
+   A FREE booking is already paid when the booking call returns: there is nothing to
+   transfer, so she goes straight to her ticket (pay-init would answer "already paid"). */
+let PROMOS = [];
+const PROMO_OFF = {};
+function giftWords(p) {
+  return p.kind === "free" ? "Your next set is free"
+    : p.percent + "% off your next booking" + (p.max_off_kobo ? ", up to " + kobo(p.max_off_kobo) : "");
+}
+function giftBox(withCode) {
+  const rows = (PROMOS || []).map((p) => `
+    <div class="note pink"><div><b>${esc(giftWords(p))}</b><br>
+      A gift from Oma. It comes off by itself when you book${p.in_use
+        ? ". It is on a booking waiting for payment right now." : "."}</div></div>`).join("");
+  const code = withCode ? `
+    <div class="card">
+      <div style="font-size:15px;font-weight:700">Have a gift code?</div>
+      <div class="btnrow mt8">
+        <input id="giftCode" placeholder="OMA-XXXXX-XXXXX" autocapitalize="characters" maxlength="20"
+               style="flex:1;text-transform:uppercase;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace">
+        <button class="btn sm" data-a="gift-code">Use it</button>
+      </div>
+    </div>` : "";
+  return rows + code;
+}
+function paintGift() {
+  const slot = document.getElementById("giftSlot");
+  if (slot) slot.innerHTML = giftBox(slot.dataset.code === "1");
+}
+async function loadPromos() {
+  try { PROMOS = API.signedIn() ? ((await API.myPromos()) || []) : []; }
+  catch (e) { PROMOS = []; }   // an older database has no gifts yet: the page works without them
+  paintGift();
+}
+function goPayOrTicket(b) {
+  if (b && Number(b.promo_off_kobo) > 0) PROMO_OFF[b.id] = Number(b.promo_off_kobo);
+  if (b && b.promo_free) {
+    toast("Booked. This one is a gift from Oma.");
+    nav("ticket", b.id);
+    if (typeof offerPushAfterBooking === "function") offerPushAfterBooking();
+    return;
+  }
+  nav("pay", b.id);
 }
 
 /* ── 24 pay ───────────────────────────────────────────── */
@@ -602,6 +651,8 @@ function vPay(bookingId) {
           <button class="btn ghost sm" data-a="copy-acct"
                   data-v="${esc(pay.account_number)}">Copy account number</button>
         </div></div>
+
+        ${PROMO_OFF[bookingId] ? `<div class="note pink"><div><b>${kobo(PROMO_OFF[bookingId])} off</b> is already taken off. A gift from Oma.</div></div>` : ""}
 
         <div class="note pink" id="payClock"><div></div></div>
 
@@ -694,6 +745,8 @@ function ticketFace(b) {
     <div class="kv"><span class="k">To pay</span><span class="v" style="font-size:19px">${kobo(Number(b.total_kobo) + BOOKING_FEE_KOBO)}</span></div>` : `
     <div class="kv" style="padding-top:12px;border-top:1px solid var(--line)">
       <span class="k">Appointment</span><span class="v" style="font-size:19px">${kobo(b.total_kobo)}</span></div>`}
+    ${b.promo_free ? `<div class="kv"><span class="k">Gift from Oma</span><span class="v">Free nails</span></div>`
+      : Number(b.promo_off_kobo) > 0 ? `<div class="kv"><span class="k">Gift from Oma</span><span class="v">${kobo(b.promo_off_kobo)} off</span></div>` : ""}
   </div></div>`;
 }
 

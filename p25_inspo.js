@@ -377,7 +377,7 @@ async function inAccept(id, el) {
     const b = inRow(await inCall("api_inspo_accept", { p_request: id, p_starts: at.toISOString(), p_address: addr || null, p_area: null }));
     if (!b.id) throw new Error("Oma did not return your appointment. Check Bookings before trying again.");
     IN.pickAt = ""; IN.pickAddr = "";
-    nav("pay", b.id);
+    goPayOrTicket(b);
   } catch (e) {
     el.disabled = false;
     toast(e && e.message ? e.message : "That did not work.");
