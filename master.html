@@ -601,6 +601,15 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
 .tact{min-width:230px}
 .tact .btn{margin:2px 4px 2px 0;padding:8px 13px;font-size:13px}
 .btn.danger{color:var(--bad)}
+
+/* Gifts, 20 Dec 2026 — percent off / free nails (promo-grants.sql, "Promo grants") */
+.gsel{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.gstats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gstats span{padding:6px 12px;border-radius:99px;background:var(--fill);font-size:13px;font-weight:700;color:var(--sub)}
+.gstats span b{color:var(--ink)}
+.gpick{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--goodbg);color:var(--good);font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.gpick[hidden]{display:none}
+.gcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.04em;color:var(--ink)}
 .msg.good{background:var(--goodbg);color:var(--good)}
 .hrow{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,1.4fr);gap:10px;align-items:center;padding:11px 0}
 .hrow + .hrow{border-top:1px solid var(--line)}
@@ -702,6 +711,9 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
       <button class="navbtn" type="button" data-page="control">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 8v4l3 2"/></svg>
         Control</button>
+      <button class="navbtn" type="button" data-page="gifts">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+        Gifts</button>
       <button class="navbtn" type="button" data-page="team">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
         Team<span class="nbadge" id="teamBadge" hidden></span></button>
@@ -1080,6 +1092,55 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
           </section>
         </div>
 
+
+        <!-- Gifts, 20 Dec 2026 — "let me be able grant some percent off or free nails to a customer".
+             Backed by promo-grants.sql ("Promo grants"). Nothing here touches money directly:
+             it only hands out gifts. The database applies them when she books. -->
+        <div class="page" data-page="gifts">
+          <section>
+            <div class="lbl">Give a gift</div>
+            <div class="card">
+              <form id="giftForm" autocomplete="off">
+                <label style="margin-top:0" for="giftKind">What is the gift?</label>
+                <select id="giftKind" class="gsel">
+                  <option value="percent">Percent off her next booking</option>
+                  <option value="free">Free nails (her next booking is on us)</option>
+                </select>
+                <div id="giftPctBox">
+                  <label for="giftPct">How many percent off? (1 to 99)</label>
+                  <input id="giftPct" type="number" min="1" max="99" step="1" inputmode="numeric" placeholder="e.g. 20">
+                  <label for="giftMax">Most it can take off, in naira (empty = no limit)</label>
+                  <input id="giftMax" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 5000">
+                </div>
+                <label for="giftTo">Who gets it?</label>
+                <select id="giftTo" class="gsel">
+                  <option value="person">One customer, I will find her</option>
+                  <option value="code">A code I hand out (the first person to type it gets it)</option>
+                </select>
+                <div id="giftPersonBox">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                    <input id="giftFindQ" placeholder="Her email or name" autocomplete="off" spellcheck="false"
+                           style="flex:1;min-width:220px">
+                    <button class="btn plain" id="giftFindGo" type="button">Find</button>
+                  </div>
+                  <div id="giftFound" style="margin-top:10px"></div>
+                  <div id="giftPicked" class="gpick" hidden></div>
+                </div>
+                <label for="giftNote">A note for yourself (optional, she does not see it)</label>
+                <input id="giftNote" maxlength="120" placeholder="e.g. Instagram giveaway, December">
+                <button class="btn wide" id="giftGo" type="submit">Give gift</button>
+              </form>
+              <div id="giftMsg"></div>
+            </div>
+          </section>
+          <section>
+            <div class="lbl">Gifts so far</div>
+            <div class="card">
+              <div id="giftStats" class="gstats"></div>
+              <div id="giftList"><div class="empty">Loading…</div></div>
+            </div>
+          </section>
+        </div>
 
         <!-- Team, 15 Oct 2026 — "in the master sees all the admin account and
              creates their seed phrase". Backed by admin-accounts.sql
@@ -2251,6 +2312,187 @@ function ago(iso) {
 }
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ══ gifts, 20 Dec 2026 ══════════════════════════════════════════════
+   Percent off / free nails. Calls promo-grants.sql: api_admin_grant_promo,
+   api_admin_promos, api_admin_cancel_promo. The percent comes off what the
+   CUSTOMER pays; the tech is still paid in full, Oma covers the difference
+   (that is done in the database, not here). */
+let giftPick = null;
+
+function giftSay(html, bad) {
+  const el = document.getElementById("giftMsg");
+  el.innerHTML = html ? `<div class="msg ${bad ? "bad" : "warn"}" style="${bad ? "" : "background:var(--goodbg);color:var(--good)"}">${html}</div>` : "";
+}
+function giftErr(e) {
+  if (e.status === 401 || /sign in again/i.test(e.message)) return lockOut();
+  if (/could not find the function|schema cache/i.test(e.message || "")) {
+    return "The gifts are not switched on in the database yet. Run \"Promo grants\" in Supabase first.";
+  }
+  return esc(e.message);
+}
+function giftWhat(r) {
+  if (r.kind === "free") return "Free nails";
+  return r.percent + "% off" + (r.max_off_kobo ? " (up to " + naira(r.max_off_kobo) + ")" : "");
+}
+function giftSync() {
+  const free = document.getElementById("giftKind").value === "free";
+  const code = document.getElementById("giftTo").value === "code";
+  document.getElementById("giftPctBox").hidden = free;
+  document.getElementById("giftPersonBox").hidden = code;
+}
+document.getElementById("giftKind").addEventListener("change", giftSync);
+document.getElementById("giftTo").addEventListener("change", giftSync);
+
+async function giftFind() {
+  const t = token();
+  if (!t) return lockOut();
+  const q = document.getElementById("giftFindQ").value.trim();
+  const el = document.getElementById("giftFound");
+  el.innerHTML = `<div class="empty">Searching…</div>`;
+  try {
+    const data = await rpc("api_admin_find_user", { p_token: t, p_q: q });
+    const rows = data.rows || [];
+    if (!rows.length) {
+      el.innerHTML = `<div class="empty">No match. Type at least three characters.</div>`;
+      return;
+    }
+    el.innerHTML = rows.slice(0, 8).map((r) => `<div class="kv" data-giftuser="${esc(r.id)}"
+        data-name="${esc(r.name || r.email || "")}" style="align-items:center;flex-wrap:wrap">
+        <span class="k"><b style="color:var(--ink);font-weight:700">${esc(r.name || r.email || "(no name)")}</b>
+          <br><span class="faint">${esc(r.email || "")}</span></span>
+        <span class="v"><button class="btn sm plain" data-giftpick type="button">Pick her</button></span>
+      </div>`).join("");
+  } catch (e) {
+    el.innerHTML = `<div class="empty">${giftErr(e) || ""}</div>`;
+  }
+}
+document.getElementById("giftFindGo").addEventListener("click", giftFind);
+document.getElementById("giftFindQ").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); giftFind(); }
+});
+document.getElementById("giftFound").addEventListener("click", (e) => {
+  const row = e.target.closest("[data-giftuser]");
+  if (!row || !e.target.closest("[data-giftpick]")) return;
+  giftPick = { id: row.dataset.giftuser, name: row.dataset.name };
+  document.getElementById("giftFound").innerHTML = "";
+  const p = document.getElementById("giftPicked");
+  p.hidden = false;
+  p.innerHTML = `<span>Giving to ${esc(giftPick.name)}</span>
+    <button class="btn sm plain" id="giftUnpick" type="button">Change</button>`;
+});
+document.getElementById("giftPicked").addEventListener("click", (e) => {
+  if (!e.target.closest("#giftUnpick")) return;
+  giftPick = null;
+  document.getElementById("giftPicked").hidden = true;
+});
+
+document.getElementById("giftForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const t = token();
+  if (!t) return lockOut();
+  const kind = document.getElementById("giftKind").value;
+  const asCode = document.getElementById("giftTo").value === "code";
+  const pct = parseInt(document.getElementById("giftPct").value, 10);
+  const maxN = parseFloat(document.getElementById("giftMax").value);
+  if (kind === "percent" && !(pct >= 1 && pct <= 99)) return giftSay("Type a percent between 1 and 99.", true);
+  if (!asCode && !giftPick) return giftSay("Find the customer first and press Pick her.", true);
+  const who = giftPick ? giftPick.name : "";
+  const what = kind === "free" ? "free nails" : pct + "% off";
+  if (!confirm(asCode ? `Make a code for ${what}?`
+      : `Give ${what} to ${who}?\n\nOma pays the difference. It is applied on her next booking.`)) return;
+  const btn = document.getElementById("giftGo");
+  btn.disabled = true;
+  giftSay("");
+  try {
+    const r = await rpc("api_admin_grant_promo", {
+      p_token: t,
+      p_customer: asCode ? null : giftPick.id,
+      p_kind: kind,
+      p_percent: kind === "percent" ? pct : null,
+      p_max_kobo: kind === "percent" && maxN > 0 ? Math.round(maxN * 100) : null,
+      p_note: document.getElementById("giftNote").value.trim() || null,
+      p_as_code: asCode,
+    });
+    if (r && r.code) {
+      giftSay(`Done. Her code: <span class="gcode">${esc(r.code)}</span>
+        <button class="btn sm plain" data-giftcopy="${esc(r.code)}" type="button" style="margin-left:10px">Copy</button>`);
+    } else {
+      giftSay(`Done. ${esc(who)} will see it on her next booking, and she has a note about it.`);
+    }
+    giftPick = null;
+    document.getElementById("giftPicked").hidden = true;
+    document.getElementById("giftNote").value = "";
+    giftsLoad();
+  } catch (e2) {
+    const m = giftErr(e2);
+    if (m) giftSay(m, true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+function giftCopy(code, btn) {
+  const done = () => { if (btn) btn.textContent = "Copied"; };
+  try { navigator.clipboard.writeText(code).then(done, () => window.prompt("Copy this code:", code)); }
+  catch (e) { window.prompt("Copy this code:", code); }
+}
+
+const GIFT_STATE = { waiting: ["warn", "Waiting for her next booking"], code_open: ["warn", "Code not used yet"],
+  in_use: ["ok", "Being used on a booking"], used: ["ok", "Used"], cancelled: ["no", "Taken back"] };
+
+async function giftsLoad() {
+  const t = token();
+  if (!t) return;
+  const list = document.getElementById("giftList");
+  try {
+    const d = await rpc("api_admin_promos", { p_token: t, p_limit: 100 });
+    const s = d.stats || {};
+    document.getElementById("giftStats").innerHTML =
+      `<span><b>${num(s.given)}</b> given</span><span><b>${num(s.waiting)}</b> waiting</span>` +
+      `<span><b>${num(s.in_use)}</b> in use</span><span><b>${num(s.used)}</b> used</span>` +
+      `<span>Oma has covered <b>${naira(s.covered_kobo)}</b></span>`;
+    const rows = d.rows || [];
+    if (!rows.length) { list.innerHTML = `<div class="empty">No gifts given yet.</div>`; return; }
+    list.innerHTML = rows.map((r) => {
+      const st = GIFT_STATE[r.state] || ["no", r.state];
+      const code = r.code && r.state === "code_open"
+        ? ` <span class="gcode">${esc(r.code)}</span> <button class="btn sm plain" data-giftcopy="${esc(r.code)}" type="button">Copy</button>` : "";
+      const covered = r.state === "used" && r.off_kobo ? ` · Oma covered ${naira(r.off_kobo)}` : "";
+      const cancel = r.state === "waiting" || r.state === "code_open"
+        ? `<button class="btn sm plain danger" data-giftcancel type="button">Take back</button>` : "";
+      return `<div class="kv" data-giftid="${esc(r.id)}" style="align-items:flex-start;flex-wrap:wrap">
+        <span class="k"><b style="color:var(--ink);font-weight:700">${esc(r.customer)}</b> · ${esc(giftWhat(r))}${code}
+          <br><span class="faint">${esc(ago(r.created_at))}${r.note ? " · " + esc(r.note) : ""}${covered}</span></span>
+        <span class="v" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="chip ${st[0]}">${esc(st[1])}</span>${cancel}</span>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    const m = giftErr(e);
+    if (m) list.innerHTML = `<div class="empty">${m}</div>`;
+  }
+}
+
+document.getElementById("app").addEventListener("click", async (e) => {
+  const cp = e.target.closest("[data-giftcopy]");
+  if (cp) return giftCopy(cp.dataset.giftcopy, cp);
+  const row = e.target.closest("#giftList [data-giftid]");
+  if (!row || !e.target.closest("[data-giftcancel]")) return;
+  const t = token();
+  if (!t) return lockOut();
+  if (!confirm("Take this gift back? She will not be able to use it.")) return;
+  try {
+    await rpc("api_admin_cancel_promo", { p_token: t, p_id: row.dataset.giftid });
+    giftsLoad();
+  } catch (e2) {
+    const m = giftErr(e2);
+    if (m) alert(e2.message);
+  }
+});
+
+document.querySelector('.navbtn[data-page="gifts"]').addEventListener("click", () => { giftSay(""); giftSync(); giftsLoad(); });
+giftSync();
 
 /* ══ the door ═════════════════════════════════════════════════════════ */
 const gate = document.getElementById("gate");
