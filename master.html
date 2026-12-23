@@ -2233,8 +2233,8 @@ function lookTagsForm(r) {
       ${list.map((v) => `<option value="${v}"${v === now ? " selected" : ""}>${v[0].toUpperCase() + v.slice(1)}</option>`).join("")}</select>`;
   const on = r.occasions || [];
   return pick("shape", LOOK_SHAPES, r.shape) + pick("length", LOOK_LENGTHS, r.length) +
-    LOOK_FOR.map(([k, n]) => `<label style="display:block;padding:2px 0">
-      <input type="checkbox" value="${k}"${on.includes(k) ? " checked" : ""}> ${esc(n)}</label>`).join("");
+    LOOK_FOR.map(([k, n]) => `<label style="display:flex;align-items:center;gap:7px;margin:0;padding:3px 0">
+      <input type="checkbox" style="width:auto;flex:none;margin:0" value="${k}"${on.includes(k) ? " checked" : ""}> ${esc(n)}</label>`).join("");
 }
 
 function drawLooks(rows, photos, why) {
@@ -2243,7 +2243,7 @@ function drawLooks(rows, photos, why) {
     el.innerHTML = `<div class="empty">${why ? esc(why) : "Run <b>inspo-gallery.sql</b> in Supabase to switch this on."}</div>`;
     return;
   }
-  el.innerHTML = (rows.length ? `<div class="pix">${rows.map((r) => `
+  el.innerHTML = (rows.length ? `<div class="pix" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:start">${rows.map((r) => `
       <div class="pic${r.hidden ? " gone" : ""}" data-look="${esc(r.id)}">
         ${r.reports ? `<span class="rep">${num(r.reports)}</span>` : ""}
         <img src="${esc(photoSrc(r.path))}" alt="" loading="lazy">
@@ -2258,7 +2258,7 @@ function drawLooks(rows, photos, why) {
         ${r.reports && !r.hidden ? `<button class="act" data-look-hide="0" type="button">Keep it</button>` : ""}
       </div>`).join("")}</div>` : `<div class="empty">No pictures yet. Add some from the service photos below.</div>`) +
     (photos && photos.length ? `<details style="margin-top:16px"><summary><b>Add from service photos</b> (${num(photos.length)})</summary>
-      <div class="pix" style="margin-top:12px">${photos.map((p) => `
+      <div class="pix" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:start">${photos.map((p) => `
       <div class="pic" data-look-path="${esc(p.path)}">
         <img src="${esc(photoSrc(p.path))}" alt="" loading="lazy">
         <div class="m"><b>${esc(p.tech)}</b>${lookTagsForm({})}</div>
