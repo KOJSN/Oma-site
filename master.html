@@ -1015,13 +1015,6 @@ td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
               <div class="empty">Loading…</div>
             </div>
           </section>
-          <!-- Inspo gallery, 23 Dec 2026: nail techs' own work by occasion. Fix a tag, hide a
-               picture, or put an existing service photo in. inspo-gallery.sql -->
-          <section>
-            <div class="lbl">Inspo gallery</div>
-            <div class="card" id="looks"><div class="empty">Loading</div></div>
-          </section>
-
           <!-- 9 Oct 2026: a nail tech can report a customer's inspo picture.
                Open reports first. "Remove picture" hides it now and the
                cleanup job deletes the file; "Dismiss" keeps it. Backed by
@@ -1744,7 +1737,7 @@ document.querySelectorAll(".navbtn").forEach((b) => {
     // 23 Sep 2026: Mischief — load fresh every time the tab is opened,
     // same reasoning as Bookings above (nothing to reset, there's no
     // filter on this page yet).
-    if (p === "mischief") { loadMischief(); loadInspoReports(); loadLooks(); }
+    if (p === "mischief") { loadMischief(); loadInspoReports(); }
     if (p === "finances") { loadFees(); reloadMoney(); }
   });
 });
@@ -2212,95 +2205,6 @@ document.getElementById("inspoReports").addEventListener("click", async (e) => {
     await rpc("api_admin_inspo_resolve", {
       p_token: t, p_report: Number((rm || dm).dataset[rm ? "inspoRemove" : "inspoDismiss"]), p_remove: !!rm });
     loadInspoReports();
-  } catch (e2) {
-    if (e2.status === 401 || /sign in again/i.test(e2.message)) return lockOut();
-    alert(e2.message || "That did not save.");
-    btn.disabled = false;
-  }
-});
-
-/* ══ inspo gallery, 23 Dec 2026 ═══════════════════════════════════════
-   Nail techs post and tag their work; customers see it by occasion. Here
-   the tags can be corrected, a picture hidden, or a service photo added. */
-const LOOK_SHAPES = ["round", "oval", "squoval", "square", "almond", "coffin", "stiletto"];
-const LOOK_LENGTHS = ["short", "medium", "long"];
-const LOOK_FOR = [["wedding", "Wedding"], ["owambe", "Owambe & party"], ["rave", "Rave & festival"],
-  ["everyday", "Everyday & work"], ["birthday", "Birthday"], ["date", "Date night"], ["vacation", "Vacation"]];
-
-function lookTagsForm(r) {
-  const pick = (name, list, now) => `<select data-f="${name}" aria-label="${name}" style="width:100%;margin-bottom:6px">
-      ${now ? "" : `<option value="">Choose ${name}</option>`}
-      ${list.map((v) => `<option value="${v}"${v === now ? " selected" : ""}>${v[0].toUpperCase() + v.slice(1)}</option>`).join("")}</select>`;
-  const on = r.occasions || [];
-  return pick("shape", LOOK_SHAPES, r.shape) + pick("length", LOOK_LENGTHS, r.length) +
-    LOOK_FOR.map(([k, n]) => `<label style="display:flex;align-items:center;gap:7px;margin:0;padding:3px 0">
-      <input type="checkbox" style="width:auto;flex:none;margin:0" value="${k}"${on.includes(k) ? " checked" : ""}> ${esc(n)}</label>`).join("");
-}
-
-function drawLooks(rows, photos, why) {
-  const el = document.getElementById("looks");
-  if (!rows) {
-    el.innerHTML = `<div class="empty">${why ? esc(why) : "Run <b>inspo-gallery.sql</b> in Supabase to switch this on."}</div>`;
-    return;
-  }
-  el.innerHTML = (rows.length ? `<div class="pix" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:start">${rows.map((r) => `
-      <div class="pic${r.hidden ? " gone" : ""}" data-look="${esc(r.id)}">
-        ${r.reports ? `<span class="rep">${num(r.reports)}</span>` : ""}
-        <img src="${esc(photoSrc(r.path))}" alt="" loading="lazy">
-        <div class="m"><b>${esc(r.tech)}</b>
-          <span>${esc(r.caption || "")}${r.caption ? " · " : ""}${esc(ago(r.created_at))}${r.listed ? "" : " · tech not listed"}</span>
-          ${r.why ? `<br><span style="color:var(--bad)">${esc(r.why)}</span>` : ""}
-          <details style="margin-top:6px"><summary>${esc(r.shape)}, ${esc(r.length)}, ${esc((r.occasions || []).join(", "))}</summary>
-            <div style="margin-top:6px">${lookTagsForm(r)}
-              <button class="btn sm" data-look-save type="button">Save tags</button></div></details></div>
-        <button class="act${r.hidden ? "" : " hide"}" data-look-hide="${r.hidden ? "0" : "1"}" type="button"
-          >${r.hidden ? "Put it back" : "Hide it"}</button>
-        ${r.reports && !r.hidden ? `<button class="act" data-look-hide="0" type="button">Keep it</button>` : ""}
-      </div>`).join("")}</div>` : `<div class="empty">No pictures yet. Add some from the service photos below.</div>`) +
-    (photos && photos.length ? `<details style="margin-top:16px"><summary><b>Add from service photos</b> (${num(photos.length)})</summary>
-      <div class="pix" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:start">${photos.map((p) => `
-      <div class="pic" data-look-path="${esc(p.path)}">
-        <img src="${esc(photoSrc(p.path))}" alt="" loading="lazy">
-        <div class="m"><b>${esc(p.tech)}</b>${lookTagsForm({})}</div>
-        <button class="act" data-look-add type="button">Add to the gallery</button>
-      </div>`).join("")}</div></details>` : "");
-}
-
-async function loadLooks() {
-  const t = token();
-  if (!t) return lockOut();
-  try {
-    const [rows, photos] = await Promise.all([
-      rpc("api_admin_looks", { p_token: t, p_limit: 120 }),
-      rpc("api_admin_look_photos", { p_token: t, p_limit: 60 })]);
-    drawLooks(rows || [], photos || []);
-  } catch (e) {
-    if (e.status === 401 || /sign in again/i.test(e.message)) return lockOut();
-    drawLooks(null, null, sqlMissing(e) ? "" : (e && e.message));
-  }
-}
-
-document.getElementById("looks").addEventListener("click", async (e) => {
-  const btn = e.target.closest("[data-look-save],[data-look-hide],[data-look-add]");
-  if (!btn) return;
-  const box = btn.closest(".pic"), t = token();
-  if (!t) return lockOut();
-  const tags = () => ({
-    p_shape: box.querySelector('[data-f="shape"]').value,
-    p_length: box.querySelector('[data-f="length"]').value,
-    p_occasions: [...box.querySelectorAll("input:checked")].map((i) => i.value) });
-  btn.disabled = true;
-  try {
-    if (btn.dataset.lookHide !== undefined) {
-      await rpc("api_admin_look_hide", { p_token: t, p_id: Number(box.dataset.look), p_hide: btn.dataset.lookHide === "1" });
-      loadLooks();
-    } else if (btn.dataset.lookAdd !== undefined) {
-      await rpc("api_admin_look_from_photo", { p_token: t, p_path: box.dataset.lookPath, ...tags() });
-      box.remove();               // the rest of the list stays open while she works through it
-    } else {
-      await rpc("api_admin_look_tags", { p_token: t, p_id: Number(box.dataset.look), ...tags() });
-      loadLooks();
-    }
   } catch (e2) {
     if (e2.status === 401 || /sign in again/i.test(e2.message)) return lockOut();
     alert(e2.message || "That did not save.");
