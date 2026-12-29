@@ -210,7 +210,7 @@ footer a:not(.mark){text-underline-offset:4px}
 .th .say{padding:30px clamp(18px,4vw,56px) 60px max(clamp(18px,4vw,56px),calc(50vw - 624px));display:flex;flex-direction:column;justify-content:center}
 .th .big{font-size:clamp(60px,min(23cqw,25vh),215px)}
 .th p{color:#fff;font-size:clamp(20px,1.8vw,26px);line-height:1.32;font-weight:600;letter-spacing:-.02em;max-width:26ch;margin:30px 0 28px}
-.ring{background:var(--hot);position:relative;overflow:hidden;min-height:540px;perspective:1500px;perspective-origin:50% 42%}
+.ring{position:relative;overflow:hidden;min-height:540px;perspective:1500px;perspective-origin:50% 42%}
 /* a slim phone in real 3D. 1em is a thirtieth of its width, so it scales as one piece.
    The edge is a stack of thin slices; the bookings float off the glass. */
 .ph{--w:min(330px,46vw);font-size:calc(var(--w)/30);position:absolute;left:50%;top:50%;width:30em;height:63.6em;margin:-33em 0 0 -14.6em;
@@ -218,12 +218,12 @@ footer a:not(.mark){text-underline-offset:4px}
 .ph>i{position:absolute;inset:0;border-radius:5em;background:linear-gradient(115deg,#f7c9da,#8d4a66 22%,#e9b3c8 46%,#6d3049 70%,#d797b0)}
 .ph .glass{position:absolute;inset:0;border-radius:5em;background:#12030b;transform:translateZ(1.2em);padding:.95em;box-shadow:inset 0 0 0 .16em #f3c3d5}
 .ph .scr{position:relative;height:100%;border-radius:4.15em;overflow:hidden;color:#fff;text-align:center;
-  background:radial-gradient(120% 60% at 20% 0,#a51d59,transparent 70%),radial-gradient(110% 70% at 100% 100%,#f4508f,transparent 62%),#33081f}
+  background:radial-gradient(120% 60% at 10% 0,#ff8ab8,transparent 72%),radial-gradient(120% 60% at 100% 100%,#ffb3d0,transparent 66%),#f4508f}
 .scr::before{content:"";position:absolute;z-index:1;top:1.1em;left:50%;width:8.6em;height:2.4em;margin-left:-4.3em;border-radius:2em;background:#12030b}
 .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 28%,transparent 42%)}
-.scr b{display:block;font-size:1.55em;font-weight:600;margin-top:3.6em;color:var(--blush)}
-.scr strong{display:block;font:italic 900 9.4em/.95 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:#fff}
-.shade{position:absolute;inset:6em -1em -5em 5em;border-radius:6em;background:rgba(51,8,31,.5);filter:blur(2.6em);transform:translateZ(-6em)}
+.scr b{display:block;font-size:1.55em;font-weight:600;margin-top:3.6em;color:var(--plum)}
+.scr strong{display:block;font:italic 900 9.4em/.95 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:var(--plum)}
+.shade{position:absolute;inset:6em -1em -5em 5em;border-radius:6em;background:rgba(20,1,11,.62);filter:blur(2.8em);transform:translateZ(-6em)}
 .ns{position:absolute;left:-2.6em;right:-2.6em;top:21.5em;transform-style:preserve-3d;transform:translateZ(1.3em)}
 .n{display:flex;gap:1.05em;align-items:center;background:#fffaf5;color:var(--plum);border-radius:2em;padding:1.35em 1.4em;margin-bottom:1.1em;
   box-shadow:-1.4em 2em 2.4em -.7em rgba(30,3,17,.55);transform:translateZ(var(--z));animation:lift .7s cubic-bezier(.2,.9,.3,1.1) both}
@@ -232,7 +232,7 @@ footer a:not(.mark){text-underline-offset:4px}
 .th .n p{margin:0;max-width:none;flex:1;color:inherit;font-size:1.42em;line-height:1.32;font-weight:500;letter-spacing:-.02em;position:relative;padding-right:5em;white-space:nowrap}
 .n p b{display:block;font-size:1.1em;font-weight:800}
 .n em{position:absolute;right:0;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:1.2em;letter-spacing:-.03em}
-.eg{position:absolute;right:18px;top:16px;font-size:14px;font-weight:700;color:var(--plum)}
+.eg{position:absolute;right:18px;top:16px;font-size:14px;font-weight:700;color:var(--blush)}
 @keyframes lift{from{opacity:0;transform:translateZ(0) scale(.94)}to{opacity:1;transform:translateZ(var(--z))}}
 @media (prefers-reduced-motion:reduce){.n{animation:none}}
 .t .btn{background:var(--hot);color:var(--plum)}
