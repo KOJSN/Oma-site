@@ -51,7 +51,8 @@
    contrast, push the scale, strip the clutter, fix the typography. So: no
    grids of white cards, no small pink label over every heading, no soft
    gradients. Headlines are Playfair Display Black Italic (SIL Open Font
-   License); Kamsy chose it from five ("magazine").
+   License); Kamsy chose it from five ("magazine"). On a phone every line is
+   sized to run from edge to edge (--m, worked out once per line).
    The pink, plum and paper blocks are the brand and stay put; the light and
    dark switch changes the paper blocks. */
 @font-face{font-family:"Playfair Display";src:url("/fonts/playfair-italic.woff2") format("woff2");
@@ -190,6 +191,15 @@ footer .in{display:flex;gap:12px 26px;flex-wrap:wrap;align-items:center}
 footer .in>span{margin-left:auto}
 footer a:not(.mark){text-underline-offset:4px}
 @media (max-width:820px){footer .in>span{margin-left:0;width:100%;order:9}footer .mark{width:100%}}
+/* ── phones: every line of a headline runs from edge to edge ── */
+.big i{font-style:inherit;display:block}
+.big.one span{display:inline;padding:0}
+@media (max-width:820px){
+  .big,.big.big{line-height:.84}
+  .big span,.big.one span{display:block;font-size:var(--m);padding:0}
+  .big i{display:inline}
+  .how .big{padding:0 0 .12em}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ── only on this page ── */
@@ -216,7 +226,7 @@ footer a:not(.mark){text-underline-offset:4px}
 .t .get{background:var(--blush)}
 .t .get .big{font-size:18cqw}
 @media (max-width:820px){.th{grid-template-columns:1fr;min-height:0}.th .say{padding-top:18px;padding-bottom:30px}.th p{margin:22px 0 20px}.th .btn{width:100%}.th .pic{height:100vw}
-  .first .in{grid-template-columns:1fr}.t .how .big{font-size:27cqw}}
+  .first .in{grid-template-columns:1fr}.first p{margin-top:14px}}
 </style>
 <link rel="stylesheet" href="/care.css">
 </head>
@@ -243,7 +253,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="th">
   <div class="say">
-    <div class="box"><h1 class="big"><span>Get</span><span>booked.</span><span>Get paid.</span></h1></div>
+    <div class="box"><h1 class="big"><span style="--m:18.9cqw">Get <i>booked.</i></span><span style="--m:24.5cqw">Get paid.</span></h1></div>
     <p>Clients near you see your work and your prices, and pay before they come.</p>
     <div><a class="btn" href="/techapp.html" target="_blank" rel="noopener">List yourself</a></div>
   </div>
@@ -252,7 +262,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="free">
   <div class="in">
-    <div class="box"><h2 class="big"><span>Free to list.</span></h2></div>
+    <div class="box"><h2 class="big one"><span style="--m:46.8cqw">Free</span> <span style="--m:36cqw">to list.</span></h2></div>
     <div class="split"><p>No monthly fee, and nothing to pay to be found. Oma takes a small amount from each finished service. If a client is refunded, Oma takes nothing.</p></div>
   </div>
 </section>
@@ -260,24 +270,24 @@ footer a:not(.mark){text-underline-offset:4px}
 <section class="how" id="yours">
   <div class="in">
     <ol>
-      <li><div class="box"><h3 class="big"><span>Prices</span></h3></div><p>You set them, for every service. Charge a different price for home visits if you want.</p></li>
-      <li><div class="box"><h3 class="big"><span>Travel</span></h3></div><p>The call-out and transport money is all yours. Oma's fee is only on your service prices.</p></li>
-      <li><div class="box"><h3 class="big"><span>Hours</span></h3></div><p>Turn Working on when you start and off when you stop. No shop? Clients still find you.</p></li>
-      <li><div class="box"><h3 class="big"><span>Yours.</span></h3></div><p>Oma is where clients find you. It never tells you what to charge or when to work.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:34cqw">Prices</span></h3></div><p>You set them, for every service. Charge a different price for home visits if you want.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:32.8cqw">Travel</span></h3></div><p>The call-out and transport money is all yours. Oma's fee is only on your service prices.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:33.2cqw">Hours</span></h3></div><p>Turn Working on when you start and off when you stop. No shop? Clients still find you.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:32.7cqw">Yours.</span></h3></div><p>Oma is where clients find you. It never tells you what to charge or when to work.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="first" id="paid">
   <div class="in">
-    <div class="box"><h2 class="big"><span>She pays</span><span>first.</span></h2></div>
+    <div class="box"><h2 class="big"><span style="--m:25.9cqw">She pays</span><span style="--m:44.5cqw">first.</span></h2></div>
     <p>Her money is held before she gets to you. When her nails are done, scan the code on her phone and it moves to your balance.</p>
   </div>
 </section>
 
 <section class="get" id="get">
   <div class="in">
-    <div class="box"><h2 class="big"><span>Get the app.</span></h2></div>
+    <div class="box"><h2 class="big one"><span style="--m:50.7cqw">Get</span> <span style="--m:27.2cqw">the app.</span></h2></div>
     <div class="row">
       <a class="sbadge" href="https://apps.apple.com/ng/app/oma-nail-tech/id6820434529" target="_blank" rel="noopener"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="186" height="62"></a>
       <a class="sbadge" href="https://play.google.com/store/apps/details?id=com.omanails.nailtechs" target="_blank" rel="noopener"><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="209" height="62"></a>

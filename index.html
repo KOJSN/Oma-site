@@ -128,7 +128,8 @@
    contrast, push the scale, strip the clutter, fix the typography. So: no
    grids of white cards, no small pink label over every heading, no soft
    gradients. Headlines are Playfair Display Black Italic (SIL Open Font
-   License); Kamsy chose it from five ("magazine").
+   License); Kamsy chose it from five ("magazine"). On a phone every line is
+   sized to run from edge to edge (--m, worked out once per line).
    The pink, plum and paper blocks are the brand and stay put; the light and
    dark switch changes the paper blocks. */
 @font-face{font-family:"Playfair Display";src:url("/fonts/playfair-italic.woff2") format("woff2");
@@ -267,6 +268,15 @@ footer .in{display:flex;gap:12px 26px;flex-wrap:wrap;align-items:center}
 footer .in>span{margin-left:auto}
 footer a:not(.mark){text-underline-offset:4px}
 @media (max-width:820px){footer .in>span{margin-left:0;width:100%;order:9}footer .mark{width:100%}}
+/* ── phones: every line of a headline runs from edge to edge ── */
+.big i{font-style:inherit;display:block}
+.big.one span{display:inline;padding:0}
+@media (max-width:820px){
+  .big,.big.big{line-height:.84}
+  .big span,.big.one span{display:block;font-size:var(--m);padding:0}
+  .big i{display:inline}
+  .how .big{padding:0 0 .12em}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/care.css">
@@ -294,7 +304,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="hero">
   <div class="in">
-    <div class="box"><h1 class="big"><span>Find your</span><span>nail</span><span>tech.</span></h1></div>
+    <div class="box"><h1 class="big"><span style="--m:23cqw">Find your</span><span style="--m:24.6cqw">nail <i>tech.</i></span></h1></div>
     <p>See who is near you, her work and her prices. Then book her.</p>
     <div><a class="btn" href="/app.html">Book now</a></div>
     <img src="/hero-hand.webp" width="1042" height="1232" alt="A hand with glossy oval nude nails" fetchpriority="high">
@@ -303,7 +313,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="pay" id="safe">
   <div class="in">
-    <div class="box"><h2 class="big"><span>No scan.</span><span>No pay.</span></h2></div>
+    <div class="box"><h2 class="big"><span style="--m:26.3cqw">No scan.</span><span style="--m:29.7cqw">No pay.</span></h2></div>
     <div class="split"><p>You pay Oma when you book, and Oma holds it. When your nails are done, she scans the code on your phone and the money moves. Until then, nobody can touch it. If she never shows up, you get it back.</p></div>
   </div>
 </section>
@@ -311,10 +321,10 @@ footer a:not(.mark){text-underline-offset:4px}
 <section class="how" id="how">
   <div class="in">
     <ol>
-      <li><div class="box"><h3 class="big"><span>Scan</span></h3></div><p>One photo of your hand. Oma tells you which nail shapes suit it. The photo stays on your phone.</p></li>
-      <li><div class="box"><h3 class="big"><span>Find</span></h3></div><p>Nail techs near you, with real prices and reviews from women who paid and went.</p></li>
-      <li><div class="box"><h3 class="big"><span>Book</span></h3></div><p>Go to her, or let her come to you. You see the full price before you pay.</p></li>
-      <li><div class="box"><h3 class="big"><span>Glow</span></h3></div><p>Your nails are done. She scans the code on your phone and gets paid.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:43.6cqw">Scan</span></h3></div><p>One photo of your hand. Oma tells you which nail shapes suit it. The photo stays on your phone.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:46.5cqw">Find</span></h3></div><p>Nail techs near you, with real prices and reviews from women who paid and went.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:41.5cqw">Book</span></h3></div><p>Go to her, or let her come to you. You see the full price before you pay.</p></li>
+      <li><div class="box"><h3 class="big"><span style="--m:43.2cqw">Glow</span></h3></div><p>Your nails are done. She scans the code on your phone and gets paid.</p></li>
     </ol>
   </div>
 </section>
@@ -325,14 +335,14 @@ footer a:not(.mark){text-underline-offset:4px}
     <dl><div><dt>Shape</dt><dd>Almond</dd></div><div><dt>Colour</dt><dd>Nude</dd></div><div><dt>On you</dt><dd>Suits your hands</dd></div></dl>
   </div>
   <div class="say">
-    <div class="box"><h2 class="big"><span>Does it</span><span>suit</span><span>me?</span></h2></div>
+    <div class="box"><h2 class="big"><span style="--m:33.3cqw">Does it</span><span style="--m:27.5cqw">suit <i>me?</i></span></h2></div>
     <p>Saw a set on TikTok? Give Oma the screenshot. It reads the shape and colour, and tells you how it will look on your own hands. Only in the Oma app.</p>
   </div>
 </section>
 
 <section class="get" id="get">
   <div class="in">
-    <div class="box"><h2 class="big"><span>Get Oma.</span></h2></div>
+    <div class="box"><h2 class="big"><span style="--m:23.3cqw">Get Oma.</span></h2></div>
     <div class="row">
       <a class="sbadge" href="https://apps.apple.com/ng/app/oma-nail-booking/id6819399401" target="_blank" rel="noopener"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="186" height="62"></a>
       <a class="sbadge" href="https://play.google.com/store/apps/details?id=com.omanails.oma" target="_blank" rel="noopener"><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="209" height="62"></a>
@@ -343,7 +353,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="tech">
   <div class="in">
-    <div class="box"><h2 class="big"><span>You do</span><span>nails?</span></h2></div>
+    <div class="box"><h2 class="big"><span style="--m:32.9cqw">You do</span><span style="--m:35.9cqw">nails?</span></h2></div>
     <div><p>Set your own prices and hours. Clients pay before they come, so nobody wastes your time.</p>
     <a class="btn" href="/techs.html">Join as a nail tech</a></div>
   </div>
