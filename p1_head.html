@@ -34,14 +34,13 @@
 <title>__HOME_TITLE__ — nail scan &amp; booking</title>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/plus-jakarta-sans.css">
-<!-- The map on the home screen. Leaflet draws it; the tiles come from
-     OpenStreetMap, which is free and needs no key. Their policy is fine while
-     we are testing and NOT for real traffic — before launch this becomes a
-     MapTiler key and one changed URL, nothing more.
+<!-- The map on the home screen. Apple's map when there is a key for it in
+     maps-key.js (see p26_applemap.js); otherwise, or if Apple ever fails,
+     Leaflet with OpenStreetMap's tiles, which need no key.
 
      Leaflet 1.9.4 is served from this site (/vendor/leaflet), not from a CDN,
-     so opening the map does not tell a third party who you are. Only the map
-     tiles themselves still come from OpenStreetMap.
+     so opening the map does not tell a third party who you are. The
+     pictures of the map come from Apple or OpenStreetMap.
 
      Deferred on purpose. The app's own script is inline at the end of the body
      and runs first, so `L` is not there when the first screen paints — the map
@@ -50,6 +49,7 @@
      home screen falls back to the plain list instead of a blank rectangle. -->
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <script defer src="/vendor/leaflet/leaflet.js"></script>
+<script defer src="/maps-key.js"></script>
 <style>
 /* ═══ tokens ═══════════════════════════════════════════
    Straight out of the Oma v2 canvas. Every colour is defined on bare :root

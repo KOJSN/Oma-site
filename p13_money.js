@@ -883,7 +883,7 @@ async function placePaint() {
   const pl = P.pl;
   if (!el || pl.lat == null || pl.lng == null) return;
 
-  const Lf = await waitForL(6000);
+  const Lf = await waitForMap(6000);
   if (PLACE !== P || document.getElementById("plMap") !== el) return;   // she moved on
   if (!Lf) {
     el.outerHTML = `<div class="tiny sub" style="margin-top:10px">The map could not load. Get directions still works.</div>`;

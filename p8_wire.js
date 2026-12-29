@@ -494,7 +494,7 @@ document.getElementById("shell").addEventListener("click", e => {
   }
   if (a === "home-locate") {
     /* Fill the address field with the customer's current location.
-       Uses the Nominatim reverse geocoder (free, no key). On desktop browsers
+       The street name comes from addressAt() (p26_applemap.js). On desktop browsers
        geolocation may be blocked — that is fine, this is really for the phone. */
     const inp = document.getElementById("hAddr");
     if (!inp) return;
@@ -505,10 +505,7 @@ document.getElementById("shell").addEventListener("click", e => {
         const lat = p.coords.latitude, lng = p.coords.longitude;
         HOME.pos = { lat, lng };
         try {
-          const r = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
-            { headers: { "Accept-Language": "en" } });
-          const j = await r.json();
+          const j = await addressAt(lat, lng);
           const a = j.address || {};
           /* Build a short, useful address: house + road + neighbourhood/suburb.
              Nominatim's display_name is too long ("12 Way, Ikeja, Lagos, Nigeria"). */
@@ -818,10 +815,7 @@ document.getElementById("shell").addEventListener("click", e => {
       async (p) => {
         const lat = p.coords.latitude, lng = p.coords.longitude;
         try {
-          const r = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
-            { headers: { "Accept-Language": "en" } });
-          const j = await r.json();
+          const j = await addressAt(lat, lng);
           const a2 = j.address || {};
           const parts = [a2.neighbourhood || a2.suburb || a2.city_district, a2.city || a2.town].filter(Boolean);
           inp.value = parts.join(", ") || j.display_name || "";
@@ -895,10 +889,7 @@ document.getElementById("shell").addEventListener("click", e => {
         const lat = p.coords.latitude, lng = p.coords.longitude;
         let area = "";
         try {
-          const r = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
-            { headers: { "Accept-Language": "en" } });
-          const j = await r.json();
+          const j = await addressAt(lat, lng);
           const a2 = j.address || {};
           area = [a2.neighbourhood || a2.suburb || a2.city_district, a2.city || a2.town || a2.state]
             .filter(Boolean).join(", ");
@@ -1471,10 +1462,7 @@ async function mobileFix() {
     }
     let area = "", state = "";
     try {
-      const r = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?lat=${p.lat}&lon=${p.lng}&format=json&addressdetails=1`,
-        { headers: { "Accept-Language": "en" } });
-      const j = await r.json();
+      const j = await addressAt(p.lat, p.lng);
       const a2 = j.address || {};
       area = [a2.neighbourhood || a2.suburb || a2.city_district, a2.city || a2.town]
         .filter(Boolean).join(", ");
