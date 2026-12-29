@@ -97,7 +97,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/plus-jakarta-sans.css">
-<link rel="preload" href="/fonts/anybody-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Structured data. It is what lets Google show a name and a logo rather
      than a bare URL, and it is the cheapest thing on this page. -->
@@ -127,12 +127,12 @@
    Kamsy sent a video about taking the "AI look" off a page: push the
    contrast, push the scale, strip the clutter, fix the typography. So: no
    grids of white cards, no small pink label over every heading, no soft
-   gradients. Headlines are Anybody (SIL Open Font License), whose letters
-   stretch from narrow to very wide, the way nails go from short to long.
+   gradients. Headlines are Playfair Display Black Italic (SIL Open Font
+   License); Kamsy chose it from five ("magazine").
    The pink, plum and paper blocks are the brand and stay put; the light and
    dark switch changes the paper blocks. */
-@font-face{font-family:"Anybody";src:url("/fonts/anybody-latin-wdth.woff2") format("woff2");
-  font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("/fonts/playfair-italic.woff2") format("woff2");
+  font-weight:400 900;font-style:italic;font-display:swap}
 :root{
   --hot:#f4508f; --plum:#33081f; --wine:#6a1238; --blush:#ffd3e2; --paper:#fbf1e7;
   /* care.css, the customer care chat, uses these */
@@ -163,11 +163,11 @@ section{scroll-margin-top:64px}
 .skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#33081f;padding:10px 16px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
-/* the headline: every line is its own width of the same letters */
-.big{margin:0;font-family:"Anybody","Plus Jakarta Sans",sans-serif;font-weight:900;
-  line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+.big{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;
+  line-height:.9;letter-spacing:-.045em}
 .big span{display:block;white-space:nowrap;width:max-content}
 .box{container-type:inline-size}
+.big span{padding-right:.06em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 34px;
   font:800 20px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;
@@ -199,7 +199,7 @@ section{scroll-margin-top:64px}
 .hero .in{position:relative;min-height:min(820px,calc(100vh - 64px));display:flex;flex-direction:column;
   justify-content:center;padding-top:28px;padding-bottom:56px}
 .hero .box{width:min(100%,820px)}
-.hero .big{font-size:26.6cqw;position:relative;z-index:1}
+.hero .big{font-size:clamp(60px,min(23.6cqw,27vh),240px);position:relative;z-index:1}
 .hero p{font-size:clamp(20px,1.9vw,26px);line-height:1.3;font-weight:700;max-width:24ch;margin:30px 0 28px;letter-spacing:-.02em}
 .hero img{position:absolute;right:calc(50% - 50vw - 3vw);bottom:0;height:96%;width:auto;max-width:none}
 @media (max-width:1100px){.hero img{height:62%;right:-70px}}
@@ -212,9 +212,9 @@ section{scroll-margin-top:64px}
 
 /* ── 2. no scan no pay ── */
 .pay{background:var(--plum);color:var(--blush);padding:clamp(70px,9vw,140px) 0}
-.pay .big{font-size:16.2cqw}
+.pay .big{font-size:23.5cqw}
 .pay .big span:nth-child(2){color:var(--hot)}
-.pay p{margin-top:clamp(28px,4vw,54px);font-size:clamp(21px,2.3vw,32px);line-height:1.32;font-weight:600;
+.pay p{margin-top:clamp(34px,6.4vw,96px);font-size:clamp(21px,2.3vw,32px);line-height:1.32;font-weight:600;
   letter-spacing:-.02em;max-width:31ch;color:#fff}
 .pay .split{display:flex;justify-content:flex-end}
 
@@ -224,17 +224,17 @@ section{scroll-margin-top:64px}
 .how li{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,4vw,70px);align-items:center;
   border-top:3px solid var(--ink);padding:clamp(14px,1.6vw,24px) 0}
 .how li:last-child{border-bottom:3px solid var(--ink)}
-.how .big{font-size:23cqw;line-height:.8;padding-top:.06em}
+.how .big{font-size:29cqw;line-height:.92;padding-bottom:.1em}
 .how li:nth-child(4) .big{color:var(--hot)}
 .how p{font-size:clamp(18px,1.5vw,22px);line-height:1.38;color:var(--ink);max-width:32ch}
-@media (max-width:820px){.how li{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0 20px}.how .big{font-size:22.6cqw}}
+@media (max-width:820px){.how li{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0 20px}.how .big{font-size:29cqw}}
 
 /* ── 4. does it suit me ── */
 .suit{background:var(--blush);color:var(--plum);display:grid;grid-template-columns:1fr 1fr;min-height:700px}
 .suit .pic{position:relative;min-height:420px}
 .suit .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .suit .say{padding:clamp(48px,6vw,96px) clamp(18px,4.5vw,72px);display:flex;flex-direction:column;justify-content:center}
-.suit .big{font-size:24.6cqw}
+.suit .big{font-size:30cqw}
 .suit p{margin-top:28px;font-size:clamp(19px,1.6vw,23px);line-height:1.4;max-width:34ch}
 .suit dl{margin:0;position:absolute;left:0;bottom:0;background:var(--plum);color:#fff;padding:20px 26px 22px;font-weight:700}
 .suit dl div{display:flex;gap:18px;justify-content:space-between;font-size:18px;line-height:1.7}
@@ -245,7 +245,7 @@ section{scroll-margin-top:64px}
 
 /* ── 5. get oma ── */
 .get{background:var(--hot);color:var(--plum);padding:clamp(64px,8vw,120px) 0}
-.get .big{font-size:22.6cqw}
+.get .big{font-size:22.6cqw;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center;margin-top:clamp(28px,3.4vw,48px)}
 .sbadge{display:inline-block;line-height:0}
 .sbadge img{height:62px;width:auto}
@@ -254,7 +254,7 @@ section{scroll-margin-top:64px}
 /* ── 6. nail techs, and who we are ── */
 .tech{background:var(--wine);color:#fff;padding:clamp(56px,7vw,100px) 0}
 .tech .in{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,6vw,90px);align-items:end}
-.tech .big{font-size:17.4cqw;color:var(--blush)}
+.tech .big{font-size:27cqw;color:var(--blush)}
 .tech p{font-size:clamp(19px,1.6vw,23px);line-height:1.4;max-width:34ch;margin-bottom:26px}
 .tech .btn{background:var(--blush);color:var(--plum)}
 .tech .btn:hover{background:#fff}
@@ -294,7 +294,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="hero">
   <div class="in">
-    <div class="box"><h1 class="big"><span style="font-stretch:66.7%">Find your</span><span style="font-stretch:150%">nail</span><span style="font-stretch:124.2%">tech.</span></h1></div>
+    <div class="box"><h1 class="big"><span>Find your</span><span>nail</span><span>tech.</span></h1></div>
     <p>See who is near you, her work and her prices. Then book her.</p>
     <div><a class="btn" href="/app.html">Book now</a></div>
     <img src="/hero-hand.webp" width="1042" height="1232" alt="A hand with glossy oval nude nails" fetchpriority="high">
@@ -303,7 +303,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="pay" id="safe">
   <div class="in">
-    <div class="box"><h2 class="big"><span style="font-stretch:121%">No scan.</span><span style="font-stretch:150%">No pay.</span></h2></div>
+    <div class="box"><h2 class="big"><span>No scan.</span><span>No pay.</span></h2></div>
     <div class="split"><p>You pay Oma when you book, and Oma holds it. When your nails are done, she scans the code on your phone and the money moves. Until then, nobody can touch it. If she never shows up, you get it back.</p></div>
   </div>
 </section>
@@ -311,10 +311,10 @@ footer a:not(.mark){text-underline-offset:4px}
 <section class="how" id="how">
   <div class="in">
     <ol>
-      <li><div class="box"><h3 class="big"><span style="font-stretch:145.7%">Scan</span></h3></div><p>One photo of your hand. Oma tells you which nail shapes suit it. The photo stays on your phone.</p></li>
-      <li><div class="box"><h3 class="big"><span style="font-stretch:150%">Find</span></h3></div><p>Nail techs near you, with real prices and reviews from women who paid and went.</p></li>
-      <li><div class="box"><h3 class="big"><span style="font-stretch:150%">Book</span></h3></div><p>Go to her, or let her come to you. You see the full price before you pay.</p></li>
-      <li><div class="box"><h3 class="big"><span style="font-stretch:141%">Glow</span></h3></div><p>Your nails are done. She scans the code on your phone and gets paid.</p></li>
+      <li><div class="box"><h3 class="big"><span>Scan</span></h3></div><p>One photo of your hand. Oma tells you which nail shapes suit it. The photo stays on your phone.</p></li>
+      <li><div class="box"><h3 class="big"><span>Find</span></h3></div><p>Nail techs near you, with real prices and reviews from women who paid and went.</p></li>
+      <li><div class="box"><h3 class="big"><span>Book</span></h3></div><p>Go to her, or let her come to you. You see the full price before you pay.</p></li>
+      <li><div class="box"><h3 class="big"><span>Glow</span></h3></div><p>Your nails are done. She scans the code on your phone and gets paid.</p></li>
     </ol>
   </div>
 </section>
@@ -325,14 +325,14 @@ footer a:not(.mark){text-underline-offset:4px}
     <dl><div><dt>Shape</dt><dd>Almond</dd></div><div><dt>Colour</dt><dd>Nude</dd></div><div><dt>On you</dt><dd>Suits your hands</dd></div></dl>
   </div>
   <div class="say">
-    <div class="box"><h2 class="big"><span style="font-stretch:100.2%">Does it</span><span style="font-stretch:150%">suit</span><span style="font-stretch:150%">me?</span></h2></div>
+    <div class="box"><h2 class="big"><span>Does it</span><span>suit</span><span>me?</span></h2></div>
     <p>Saw a set on TikTok? Give Oma the screenshot. It reads the shape and colour, and tells you how it will look on your own hands. Only in the Oma app.</p>
   </div>
 </section>
 
 <section class="get" id="get">
   <div class="in">
-    <div class="box"><h2 class="big"><span style="font-stretch:88.5%">Get Oma.</span></h2></div>
+    <div class="box"><h2 class="big"><span>Get Oma.</span></h2></div>
     <div class="row">
       <a class="sbadge" href="https://apps.apple.com/ng/app/oma-nail-booking/id6819399401" target="_blank" rel="noopener"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="186" height="62"></a>
       <a class="sbadge" href="https://play.google.com/store/apps/details?id=com.omanails.oma" target="_blank" rel="noopener"><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="209" height="62"></a>
@@ -343,7 +343,7 @@ footer a:not(.mark){text-underline-offset:4px}
 
 <section class="tech">
   <div class="in">
-    <div class="box"><h2 class="big"><span style="font-stretch:145.2%">You do</span><span style="font-stretch:148.7%">nails?</span></h2></div>
+    <div class="box"><h2 class="big"><span>You do</span><span>nails?</span></h2></div>
     <div><p>Set your own prices and hours. Clients pay before they come, so nobody wastes your time.</p>
     <a class="btn" href="/techs.html">Join as a nail tech</a></div>
   </div>
