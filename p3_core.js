@@ -145,7 +145,24 @@ function go(n) {
   const b = scanEl.querySelector(".step.live .scanbody");
   if (b) b.scrollTop = 0;
 }
+/* Without an account there are ten scans a day, counted on this device by her
+   own calendar day. The apps keep the same rule (DayPass). */
+const SCANS_A_DAY = 10;
+function scansToday() {
+  const d = new Date(), day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  let n = 0;
+  try { const k = JSON.parse(localStorage.getItem("oma-scans-day")) || {}; if (k.day === day) n = +k.n || 0; } catch (e) { /* private mode */ }
+  return { day, n };
+}
+function spendScan() {
+  const t = scansToday();
+  try { localStorage.setItem("oma-scans-day", JSON.stringify({ day: t.day, n: t.n + 1 })); } catch (e) { /* private mode */ }
+}
 function openScan() {
+  if (!API.signedIn() && scansToday().n >= SCANS_A_DAY) {
+    toast("That is ten scans today. Create a free account to keep scanning.");
+    return nav("signin");
+  }
   resetScan();
   scanEl.classList.add("live");
   document.body.style.overflow = "hidden";

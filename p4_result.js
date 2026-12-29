@@ -46,6 +46,7 @@ function renderResult(F, rec) {
            per: counted.map((f, i) => ({ f, l: +L[i].toFixed(1), w: +W[i].toFixed(1) })) };
   }
 
+  spendScan();
   S.last = {
     id: uid(), ts: Date.now(),
     shape, label: rec.primary.label, fit,
@@ -122,6 +123,14 @@ function renderResult(F, rec) {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.5 6.5 5 5M17.5 17.5 19 19M6.5 17.5 5 19M17.5 6.5 19 5"/><circle cx="12" cy="12" r="3.4"/></svg>
         <div>${esc(rec.primary.note)}</div>
       </div>
+
+      ${APP_MODE === "tech" ? "" : `<!-- The look check lives only in the iPhone and Android apps. -->
+      <a class="card" href="/#suit" style="display:block;margin-top:16px;color:inherit;text-decoration:none">
+        <span class="tiny" style="color:var(--pink);font-weight:800">Coming soon, only in the apps</span>
+        <b style="display:block;margin-top:4px">Does it suit me?</b>
+        <span class="small sub" style="display:block;margin-top:3px;line-height:1.5">Add a nail look you love
+          and Oma tells you if it suits your hands. On iPhone and Android.</span>
+      </a>`}
 
       ${rec.withLength ? `
       <!-- Shape and length are two questions. The ranking above answers the

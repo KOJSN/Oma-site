@@ -372,6 +372,19 @@ section.alt .tabs{background:var(--bg)}
   font:inherit;font-size:14.5px;font-weight:700;color:var(--sub);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--grad);color:#fff}
 
+/* the teaser for the look check, drawn like the phone at the top */
+.look{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:26px;
+  padding:24px;max-width:380px;width:100%;justify-self:center}
+.look .pic{height:190px;border-radius:18px;background:var(--tint);display:flex;align-items:flex-end;
+  justify-content:center;gap:16px;padding:0 20px 26px}
+.look .pic i{width:34px;height:104px;background:var(--grad);border-radius:50% 50% 46% 46% / 74% 74% 20% 20%}
+.look .pic i:nth-child(2){height:122px}.look .pic i:nth-child(3){height:114px}.look .pic i:nth-child(4){height:92px}
+.look .k{font-size:13px;color:var(--sub)}
+.look b{display:block;font-size:17px}
+.look .yes{color:#1f8a55;font-weight:800;font-size:18px}
+:root[data-theme="dark"] .look .yes{color:#5fd39a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .look .yes{color:#5fd39a}}
+
 /* the escrow explainer — the one thing that makes Oma worth using */
 .safe{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 @media (max-width:900px){.safe{grid-template-columns:1fr;gap:30px}}
@@ -587,6 +600,33 @@ footer a:hover{color:var(--pink)}
       <div class="step"><div class="dot"></div>
         <div><b>No scan, no payment</b>
         <span>If the appointment never happened, you get it back.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ does it suit me ════════════════════════════════════════════════ -->
+<section id="suit">
+  <div class="wrap safe">
+    <div>
+      <div class="tag">Coming soon, only in the apps</div>
+      <h2>Saw a set you love? Ask if it suits you.</h2>
+      <p style="color:var(--sub);margin-top:16px;font-size:17px">
+        Add a screenshot from TikTok or Pinterest. Oma works out the nail shape,
+        checks it against your hand scan, and tells you if it will flatter your
+        hands before you pay for it.</p>
+      <p style="color:var(--sub);margin-top:14px;font-size:17px">
+        Your picture stays on your phone. It is coming to Oma on iPhone and
+        Android, so get the app now and be first to try it.</p>
+      <div class="badges">
+        <a class="sbadge" href="https://apps.apple.com/ng/app/oma-nail-booking/id6819399401" target="_blank" rel="noopener"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
+        <a class="sbadge" href="https://play.google.com/store/apps/details?id=com.omanails.oma" target="_blank" rel="noopener"><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="189" height="56"></a>
+      </div>
+    </div>
+    <div class="look" aria-hidden="true">
+      <div class="pic"><i></i><i></i><i></i><i></i></div>
+      <div><span class="k">Oma sees</span><b>Almond, medium</b></div>
+      <div><span class="yes">Suits your hands</span>
+        <span class="k" style="display:block;margin-top:4px">An example of what you will see in the app.</span></div>
     </div>
   </div>
 </section>
