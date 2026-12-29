@@ -503,15 +503,20 @@ nav.addEventListener("click", (e) => {
   });
   root.classList.add("js");
   root.classList.remove("wait");
-  const eye = new IntersectionObserver((list) => list.forEach((e) => {
-    if (!e.isIntersecting) return;
-    eye.unobserve(e.target);
-    const el = e.target;
+  const show = (el) => {
     el.classList.add("seen");
     // Once sharp, hand the element back so hover effects have it to themselves.
     setTimeout(() => el.classList.remove("in-blur", "seen"), 1900);
+  };
+  const eye = new IntersectionObserver((list) => list.forEach((e) => {
+    if (!e.isIntersecting) return;
+    eye.unobserve(e.target);
+    show(e.target);
   }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach((el) => eye.observe(el))));
+  requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach((el) => {
+    // The opening picture never waits for a scroll, even when only its edge is showing.
+    if (el.closest(".hero, .th")) show(el); else eye.observe(el);
+  })));
 })();
 
 /* ── the opening picture leans a little towards the pointer ── */
