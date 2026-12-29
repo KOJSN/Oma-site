@@ -26,7 +26,7 @@
      correctly by its own rules, to launch the customer app. /manifest.webmanifest
      is stamped per build below — customer gets manifest.webmanifest
      (start_url /app.html), tech gets techapp-manifest.webmanifest
-     (start_url /techapp.html) — same fix shape as 2c4b271f1f/customer. -->
+     (start_url /techapp.html) — same fix shape as deef441fd2/customer. -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1466,7 +1466,7 @@ const RULES = {"version":"0.1.0","updated":"2026-08-24","notes":["Shipped as dat
    value into site/sw.js, so "is the phone running what I just uploaded" stops
    being a guess: Settings shows this, the first line of /sw.js shows the same
    value, and they only agree when both files were uploaded together. */
-const BUILD_ID = "2c4b271f1f";
+const BUILD_ID = "deef441fd2";
 
 /* 22 Sep 2026, Kamsy: "release the tech app separately first." Same bundle,
    same p*.js files, same everything — build.py substitutes this to "tech"
@@ -1607,7 +1607,24 @@ function go(n) {
   const b = scanEl.querySelector(".step.live .scanbody");
   if (b) b.scrollTop = 0;
 }
+/* Without an account there are ten scans a day, counted on this device by her
+   own calendar day. The apps keep the same rule (DayPass). */
+const SCANS_A_DAY = 10;
+function scansToday() {
+  const d = new Date(), day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  let n = 0;
+  try { const k = JSON.parse(localStorage.getItem("oma-scans-day")) || {}; if (k.day === day) n = +k.n || 0; } catch (e) { /* private mode */ }
+  return { day, n };
+}
+function spendScan() {
+  const t = scansToday();
+  try { localStorage.setItem("oma-scans-day", JSON.stringify({ day: t.day, n: t.n + 1 })); } catch (e) { /* private mode */ }
+}
 function openScan() {
+  if (!API.signedIn() && scansToday().n >= SCANS_A_DAY) {
+    toast("That is ten scans today. Create a free account to keep scanning.");
+    return nav("signin");
+  }
   resetScan();
   scanEl.classList.add("live");
   document.body.style.overflow = "hidden";
@@ -5800,6 +5817,7 @@ function renderResult(F, rec) {
            per: counted.map((f, i) => ({ f, l: +L[i].toFixed(1), w: +W[i].toFixed(1) })) };
   }
 
+  spendScan();
   S.last = {
     id: uid(), ts: Date.now(),
     shape, label: rec.primary.label, fit,
@@ -5876,6 +5894,14 @@ function renderResult(F, rec) {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.5 6.5 5 5M17.5 17.5 19 19M6.5 17.5 5 19M17.5 6.5 19 5"/><circle cx="12" cy="12" r="3.4"/></svg>
         <div>${esc(rec.primary.note)}</div>
       </div>
+
+      ${APP_MODE === "tech" ? "" : `<!-- The look check lives only in the iPhone and Android apps. -->
+      <a class="card" href="/#suit" style="display:block;margin-top:16px;color:inherit;text-decoration:none">
+        <span class="tiny" style="color:var(--pink);font-weight:800">Coming soon, only in the apps</span>
+        <b style="display:block;margin-top:4px">Does it suit me?</b>
+        <span class="small sub" style="display:block;margin-top:3px;line-height:1.5">Add a nail look you love
+          and Oma tells you if it suits your hands. On iPhone and Android.</span>
+      </a>`}
 
       ${rec.withLength ? `
       <!-- Shape and length are two questions. The ranking above answers the
