@@ -126,7 +126,7 @@ function renderResult(F, rec) {
 
       ${APP_MODE === "tech" ? "" : `<!-- The look check lives only in the iPhone and Android apps. -->
       <a class="card" href="/#suit" style="display:block;margin-top:16px;color:inherit;text-decoration:none">
-        <span class="tiny" style="color:var(--pink);font-weight:800">Coming soon, only in the apps</span>
+        <span class="tiny" style="color:var(--pink);font-weight:800">Only in the Oma app</span>
         <b style="display:block;margin-top:4px">Does it suit me?</b>
         <span class="small sub" style="display:block;margin-top:3px;line-height:1.5">Add a nail look you love
           and Oma tells you if it suits your hands. On iPhone and Android.</span>
