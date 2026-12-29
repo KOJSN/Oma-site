@@ -4428,6 +4428,7 @@ function brainCompute(D) {
      dn ? f("Listings that disagree with their owner", num(dn)) : null]);
   ["calls", "business", "bans", "avatars", "reminders", "sameday", "noshow", "inspo"].forEach((id) =>
     stuck(id, "ok", "No live check on this part yet. It shows pink unless the database is down.", []));
+  put("nailai", "ok", "Runs on the customer's phone, so there is nothing here to check.", []);
   put("website", "ok", "Serving this page right now", [f("Address", location.host)]);
 
   // The apps. The file is written by hand, so say how old it is.
