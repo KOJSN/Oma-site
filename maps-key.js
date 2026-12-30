@@ -12,6 +12,6 @@
    live: true  → everybody does. With no key, or if Apple ever refuses, the app
    goes on using OpenStreetMap by itself. */
 window.OMA_MAPS = {
-  key: "eyJraWQiOiJLNTQzSlpaREhTIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiI2UVM0QTRUUDQ2IiwiaWF0IjoxNzk4NjEyMTYzLCJvcmlnaW",
+  key: "eyJraWQiOiJLNTQzSlpaREhTIiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiI2UVM0QTRUUDQ2IiwiaWF0IjoxNzk4NjEyMTYzLCJvcmlnaW4iOiJvbWFuYWlscy5jb20iLCJzY29wZSI6Im1hcGtpdF9qcyJ9.6TmuRNpatdlUzU6cr2hhuc4cbSsVU62G1diQR_OA0ZvBoZmwDoyVdIQFP1f5uyCm-EfAHZFjacb_GdkEm8IOXw",
   live: false,
 };
