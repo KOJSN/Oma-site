@@ -26,7 +26,7 @@
      correctly by its own rules, to launch the customer app. /manifest.webmanifest
      is stamped per build below — customer gets manifest.webmanifest
      (start_url /app.html), tech gets techapp-manifest.webmanifest
-     (start_url /techapp.html) — same fix shape as 00d19d8702/customer. -->
+     (start_url /techapp.html) — same fix shape as cf18eecd15/customer. -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1466,7 +1466,7 @@ const RULES = {"version":"0.1.0","updated":"2026-08-24","notes":["Shipped as dat
    value into site/sw.js, so "is the phone running what I just uploaded" stops
    being a guess: Settings shows this, the first line of /sw.js shows the same
    value, and they only agree when both files were uploaded together. */
-const BUILD_ID = "00d19d8702";
+const BUILD_ID = "cf18eecd15";
 
 /* 22 Sep 2026, Kamsy: "release the tech app separately first." Same bundle,
    same p*.js files, same everything — build.py substitutes this to "tech"
@@ -10107,7 +10107,7 @@ function drawMap(pos, list) {
     const sheet = document.getElementById("msheet");
     const room = el.getBoundingClientRect().height;
     const under = Math.min(room * 0.62,
-      (sheet ? sheet.getBoundingClientRect().height : 220) + 24);
+      (sheet ? snapPx(SNAP) : 220) + 36);   // where the sheet will stop; it is still sliding
     // Near me opens on her and the five closest. A whole state has to open on
     // the STATE — fitting Lagos to her five nearest would show her the same
     // corner of Lekki and quietly answer a different question from the one she
