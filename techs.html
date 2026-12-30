@@ -101,7 +101,15 @@ section{scroll-margin-top:64px}
 .go:hover{text-decoration-thickness:4px}
 
 /* ── the bar ── */
-.bar{position:sticky;top:0;z-index:50;background:var(--hot);color:var(--plum);transition:transform .28s ease}
+.bar{position:sticky;top:0;z-index:50;margin-bottom:-64px;color:var(--plum);transition:transform .28s ease,color .2s}
+/* no colour of its own: it takes the colour of the part it is over (--at), so only the words behind it fade away */
+.bar::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s,background-color .2s;
+  background:var(--at,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.bar.stuck::before{opacity:1}
+.bar.light{color:#ffeaf1}
+.bar:has(.nav.open){background:var(--hot);color:var(--plum)}
+.bar:has(.nav.open)::before{display:none}
+main>:first-child{border-top:64px solid transparent}
 .bar.away{transform:translateY(-101%)}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 .bar .in{display:flex;align-items:center;gap:14px;height:64px}
@@ -255,10 +263,10 @@ footer a:not(.mark),.go{background-size:100% 2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ── only on this page ── */
-.t .bar{background:var(--wine);color:var(--blush)}
+.t .bar:has(.nav.open){background:var(--wine);color:var(--blush)}
 .t .nav.open{background:var(--wine)}
 .t .nav.open a{border-color:var(--blush)}
-.th{background:var(--wine);color:var(--blush);display:grid;grid-template-columns:1.12fr .88fr;min-height:min(820px,calc(100vh - 64px))}
+.th{background:var(--wine);color:var(--blush);display:grid;grid-template-columns:1.12fr .88fr;min-height:min(884px,100vh)}
 .th .say{padding:30px clamp(18px,4vw,56px) 60px max(clamp(18px,4vw,56px),calc(50vw - 624px));display:flex;flex-direction:column;justify-content:center}
 .th .big{font-size:clamp(60px,min(23cqw,25vh),215px)}
 .th p{color:#fff;font-size:clamp(20px,1.8vw,26px);line-height:1.32;font-weight:600;letter-spacing:-.02em;max-width:26ch;margin:30px 0 28px}
@@ -432,9 +440,22 @@ footer a:not(.mark),.go{background-size:100% 2px}
    It stays while the phone menu is open, near the top, and while the keyboard is on one of its links. */
 const bar = document.getElementById("bar");
 let lastY = Math.max(0, window.scrollY);
+/* light words on a dark part of the page, dark words on a light one */
+const parts = [...document.querySelectorAll("main > section, body > footer")];
+function tint() {
+  let el = parts.find((p) => { const b = p.getBoundingClientRect(); return b.top <= 32 && b.bottom > 32; }) || document.body, c;
+  for (; el; el = el.parentElement) { c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number); if (c[3] !== 0) break; }
+  const lin = (v) => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  const l = el ? .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]) : 1;
+  bar.classList.toggle("light", l < .18);
+  if (el) bar.style.setProperty("--at", `rgba(${c[0]},${c[1]},${c[2]},.86)`);
+}
+document.getElementById("theme").addEventListener("click", () => setTimeout(tint));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setTimeout(tint));
 const onScroll = () => {
   const y = Math.max(0, window.scrollY);
   bar.classList.toggle("stuck", y > 8);
+  tint();
   const hold = y < 64 || document.getElementById("nav").classList.contains("open") || bar.querySelector(":focus-visible");
   if (hold) bar.classList.remove("away");
   else if (Math.abs(y - lastY) < 6) return;          // a shaky thumb is not a scroll
