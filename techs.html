@@ -101,7 +101,9 @@ section{scroll-margin-top:64px}
 .go:hover{text-decoration-thickness:4px}
 
 /* ── the bar ── */
-.bar{position:sticky;top:0;z-index:50;background:var(--hot);color:var(--plum)}
+.bar{position:sticky;top:0;z-index:50;background:var(--hot);color:var(--plum);transition:transform .28s ease}
+.bar.away{transform:translateY(-101%)}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 .bar .in{display:flex;align-items:center;gap:14px;height:64px}
 .mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em;text-decoration:none}
 .mark img{width:32px;height:32px;border-radius:9px}
@@ -426,9 +428,21 @@ footer a:not(.mark),.go{background-size:100% 2px}
   label();
 })();
 
+/* ── the bar leaves with the page as you read on, and comes back when you scroll back up ──
+   It stays while the phone menu is open, near the top, and while the keyboard is on one of its links. */
 const bar = document.getElementById("bar");
-const onScroll = () => bar.classList.toggle("stuck", window.scrollY > 8);
+let lastY = Math.max(0, window.scrollY);
+const onScroll = () => {
+  const y = Math.max(0, window.scrollY);
+  bar.classList.toggle("stuck", y > 8);
+  const hold = y < 64 || document.getElementById("nav").classList.contains("open") || bar.querySelector(":focus-visible");
+  if (hold) bar.classList.remove("away");
+  else if (Math.abs(y - lastY) < 6) return;          // a shaky thumb is not a scroll
+  else bar.classList.toggle("away", y > lastY);
+  lastY = y;
+};
 addEventListener("scroll", onScroll, { passive: true });
+bar.addEventListener("focusin", onScroll);
 onScroll();
 
 const burger = document.getElementById("burger"), nav = document.getElementById("nav");
