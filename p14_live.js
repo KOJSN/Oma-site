@@ -393,7 +393,7 @@ function vJob(bookingId) {
    appointment from — so with no location it says so and offers her state, never a guessed city, and no Leaflet
    falls back to the plain list this function used to be.                    */
 
-let MAP = null;      // the Leaflet instance, while the map screen is on
+let MAP = null;      // the map itself (Apple's or Leaflet's), while the map screen is on
 let PINS = [];       // { id, m, t } per tech, so a tap can find its marker
 let NEAR = [];       // the techs the map was drawn from
 let NEXTUP = null;   // her next appointment, shown in the sheet
@@ -483,7 +483,7 @@ function vHomeLive() {
       || (Number.isFinite(+t.lat) && Number.isFinite(+t.lng))));
     NEXTUP = upcoming(mine).filter((b) => b.status !== "cancelled")[0] || null;
 
-    const L = await waitForL(6000);
+    const L = await waitForMap(6000);
     if (!L) return homeAsList();
 
     fillHost(`
@@ -549,7 +549,7 @@ function vHomeLive() {
 function pinIcon(t, on) {
   const n = on ? 44 : 36;
   const circle = t.has_salon === false;
-  return L.divIcon({
+  return (MLIB || window.L).divIcon({
     className: "",
     html: `<div class="tpin${on ? " on" : ""}${circle ? " circle" : ""}${isClosed(t) ? " dim" : ""}"><b><span>${esc(initials(t.business_name))}</span></b></div>`,
     iconSize: [n, n],
@@ -560,6 +560,9 @@ function pinIcon(t, on) {
 function drawMap(pos, list) {
   const el = document.getElementById("map");
   if (!el) return;
+  const L = MLIB || window.L;      // Apple's map or Leaflet, see p26_applemap.js
+  // Two quick paints can both get this far; the first map must not be left behind.
+  if (MAP) { try { MAP.remove(); } catch (e) { /* already torn down */ } MAP = null; }
   list = list.filter((t) => Number.isFinite(+t.lat) && Number.isFinite(+t.lng));   // pins only for those who have a place
 
   MAP = L.map(el, { zoomControl: false, attributionControl: false });
