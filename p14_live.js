@@ -632,7 +632,7 @@ function drawMap(pos, list) {
     const sheet = document.getElementById("msheet");
     const room = el.getBoundingClientRect().height;
     const under = Math.min(room * 0.62,
-      (sheet ? sheet.getBoundingClientRect().height : 220) + 24);
+      (sheet ? snapPx(SNAP) : 220) + 36);   // where the sheet will stop; it is still sliding
     // Near me opens on her and the five closest. A whole state has to open on
     // the STATE — fitting Lagos to her five nearest would show her the same
     // corner of Lekki and quietly answer a different question from the one she

@@ -302,12 +302,13 @@ The person taking the risk should not be the only person who has been checked.</
   <li><strong>Apple and Google</strong> — to deliver push notifications to your
       phone (Apple Push Notification service and Firebase Cloud Messaging). They
       see a code for your device and the text of the notification.</li>
-  <li><strong>OpenStreetMap</strong> — on the website version of Oma, the map
-      pictures come from OpenStreetMap's servers, which see your internet address
-      and the part of the map you are looking at. When you use "my current
-      location" for an address, the coordinates are sent to OpenStreetMap's
-      address lookup to get a street name. No name or account detail goes with
-      them.</li>
+  <li><strong>Apple Maps and OpenStreetMap</strong> — on the website version of
+      Oma, the map comes from Apple, or from OpenStreetMap when Apple's is not
+      available. Whichever shows the map sees your internet address and the part
+      of the map you are looking at. When you use "my current location" for an
+      address, the coordinates are sent to OpenStreetMap's address lookup, and
+      sometimes to Apple's, to get a street name. No name or account detail goes
+      with them.</li>
   <li><strong>jsDelivr</strong> — the website's nail scan loads its hand-detection
       tool from this public delivery network, which sees your internet address.
       Your photographs are not sent to it.</li>
@@ -316,9 +317,9 @@ The person taking the risk should not be the only person who has been checked.</
 
 <h2>What Oma does not use</h2>
 <p>Oma uses no advertising tools, no analytics tools from other companies, and
-nothing that records or replays what you do on your screen. The fonts and map
-code on omanails.com are served from omanails.com itself, not from Google or any
-other outside service.</p>
+nothing that records or replays what you do on your screen. The fonts on
+omanails.com are served from omanails.com itself, not from Google. The map is
+Apple's or OpenStreetMap's, as described above.</p>
 
 <h2>How long we keep it</h2>
 <p>Your account details for as long as you have an account. Records of
