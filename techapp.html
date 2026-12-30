@@ -26,7 +26,7 @@
      correctly by its own rules, to launch the customer app. /techapp-manifest.webmanifest
      is stamped per build below — customer gets manifest.webmanifest
      (start_url /app.html), tech gets techapp-manifest.webmanifest
-     (start_url /techapp.html) — same fix shape as 42ba6d3d2b/tech. -->
+     (start_url /techapp.html) — same fix shape as b99d264fb6/tech. -->
 <link rel="manifest" href="/techapp-manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@
      home screen falls back to the plain list instead of a blank rectangle. -->
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <script defer src="/vendor/leaflet/leaflet.js"></script>
-<script defer src="/maps-key.js"></script>
+<script defer src="/maps-key.js?b=b99d264fb6"></script>
 <style>
 /* ═══ tokens ═══════════════════════════════════════════
    Straight out of the Oma v2 canvas. Every colour is defined on bare :root
@@ -1466,7 +1466,7 @@ const RULES = {"version":"0.1.0","updated":"2026-08-24","notes":["Shipped as dat
    value into site/sw.js, so "is the phone running what I just uploaded" stops
    being a guess: Settings shows this, the first line of /sw.js shows the same
    value, and they only agree when both files were uploaded together. */
-const BUILD_ID = "42ba6d3d2b";
+const BUILD_ID = "b99d264fb6";
 
 /* 22 Sep 2026, Kamsy: "release the tech app separately first." Same bundle,
    same p*.js files, same everything — build.py substitutes this to "tech"
