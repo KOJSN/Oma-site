@@ -733,6 +733,7 @@ function setSnap(i) {
   SNAP = Math.max(0, Math.min(SNAPS.length - 1, i));
   const s = document.getElementById("msheet");
   if (s) s.style.height = snapPx(SNAP) + "px";
+  if (MAP && MAP.sheetMoved) MAP.sheetMoved();
 }
 
 function wireSheetDrag() {

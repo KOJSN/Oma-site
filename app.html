@@ -26,7 +26,7 @@
      correctly by its own rules, to launch the customer app. /manifest.webmanifest
      is stamped per build below — customer gets manifest.webmanifest
      (start_url /app.html), tech gets techapp-manifest.webmanifest
-     (start_url /techapp.html) — same fix shape as 4f622a88bd/customer. -->
+     (start_url /techapp.html) — same fix shape as 00d19d8702/customer. -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1466,7 +1466,7 @@ const RULES = {"version":"0.1.0","updated":"2026-08-24","notes":["Shipped as dat
    value into site/sw.js, so "is the phone running what I just uploaded" stops
    being a guess: Settings shows this, the first line of /sw.js shows the same
    value, and they only agree when both files were uploaded together. */
-const BUILD_ID = "4f622a88bd";
+const BUILD_ID = "00d19d8702";
 
 /* 22 Sep 2026, Kamsy: "release the tech app separately first." Same bundle,
    same p*.js files, same everything — build.py substitutes this to "tech"
@@ -10208,6 +10208,7 @@ function setSnap(i) {
   SNAP = Math.max(0, Math.min(SNAPS.length - 1, i));
   const s = document.getElementById("msheet");
   if (s) s.style.height = snapPx(SNAP) + "px";
+  if (MAP && MAP.sheetMoved) MAP.sheetMoved();
 }
 
 function wireSheetDrag() {
@@ -13335,8 +13336,22 @@ function appleFailed(why) {
   else if (document.getElementById("map")) paint();
 }
 
-function appleReady() {
-  if (!appleWanted()) return Promise.resolve(null);
+/* maps-key.js is deferred, so on a quick phone the first screen is drawn before
+   it has arrived. Without this wait the first map would always be the old one. */
+let KEYWAIT = null;
+function keyFile() {
+  if (window.OMA_MAPS) return Promise.resolve();
+  return KEYWAIT || (KEYWAIT = new Promise((res) => {
+    const t0 = Date.now();
+    const tick = setInterval(() => {
+      if (window.OMA_MAPS || Date.now() - t0 > 2500) { clearInterval(tick); res(); }
+    }, 40);
+  }));
+}
+
+async function appleReady() {
+  await keyFile();
+  if (!appleWanted()) return null;
   if (APPLE.ready) return APPLE.ready;
   APPLE.ready = new Promise((res) => {
     let over = false;
@@ -13434,8 +13449,27 @@ function appleLib(mk) {
     under() {
       const s = this.el.id === "map" && document.getElementById("msheet");
       if (!s) return 0;
+      // Where the sheet is going, not where it is: it slides, and measuring it
+      // half way gave the wrong answer.
       const a = this.el.getBoundingClientRect(), b = s.getBoundingClientRect();
-      return Math.max(0, Math.min(a.height * 0.7, Math.round(a.bottom - b.top)));
+      return Math.round(Math.max(0, Math.min(a.height * 0.7, a.bottom - b.bottom + snapPx(SNAP))));
+    }
+    /* The sheet went up or down. Move Apple's name with it and keep the
+       streets where they are. */
+    sheetMoved() {
+      const n = this.under();
+      if (Math.abs(n - this.pad.bottom) < 2) return;
+      const c = this.middle(), z = this.getZoom(), last = this.last;
+      this.pad.bottom = n;
+      this.m.padding = new mk.Padding(0, 0, n, 0);
+      this.setView(c, z);
+      this.last = last;
+    }
+    middle() {
+      const g = this.m.region, z = this.getZoom(), s = this.size(), d = this.pad;
+      const n = merc.px(g.center.latitude + g.span.latitudeDelta / 2, g.center.longitude, z);
+      const b = merc.px(g.center.latitude - g.span.latitudeDelta / 2, g.center.longitude, z);
+      return merc.ll(n.x + (d.right - d.left) / 2, (n.y + b.y) / 2 + (d.bottom - d.top) / 2, z);
     }
     size() {
       const r = this.el.getBoundingClientRect();
@@ -13482,6 +13516,8 @@ function appleLib(mk) {
       const s = this.size();
       if (Math.abs(s.w - this.box.w) < 2 && Math.abs(s.h - this.box.h) < 2) return this;
       this.box = s;
+      this.pad.bottom = this.under();
+      this.m.padding = new mk.Padding(0, 0, this.pad.bottom, 0);
       if (!this.touched && this.last) this.last();
       return this;
     }
@@ -13553,30 +13589,45 @@ function appleLib(mk) {
 }
 
 /* ── a street name for a position ─────────────────────────────────────────
-   One way in for the four places that ask. Apple answers when it is on and
-   knows the area AND the state; otherwise OpenStreetMap, as before. The answer
-   keeps OpenStreetMap's shape because that is what those places read. */
-async function addressAt(lat, lng) {
+   One way in for the four places that ask. OpenStreetMap first, on purpose:
+   tried side by side on 30 Dec 2026, it knows our areas (Wuse II, Gwarinpa,
+   New Haven Layout) where Apple only says "Abuja" or the council area. Apple
+   adds the street when OpenStreetMap has none, and answers alone when
+   OpenStreetMap does not. */
+async function appleAddress(lat, lng) {
   try {
-    if (await appleReady()) {
-      const mk = window.mapkit;
-      const r = await Promise.race([
-        new mk.Geocoder({ language: "en" }).reverseLookup(new mk.Coordinate(lat, lng)),
-        new Promise((_, no) => setTimeout(() => no(new Error("slow")), 6000)),
-      ]);
-      const p = r && r.results && r.results[0];
-      const near = p && (p.subLocality || (p.dependentLocalities || [])[0]);
-      if (p && (near || p.locality) && p.administrativeArea) {
-        return { display_name: p.formattedAddress || "", address: {
-          house_number: p.subThoroughfare || "", road: p.thoroughfare || "",
-          neighbourhood: near || "", city: p.locality || "", state: p.administrativeArea } };
-      }
-    }
-  } catch (e) { /* fall through to the other one */ }
-  const r = await fetch(
-    `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
-    { headers: { "Accept-Language": "en" } });
-  return r.json();
+    if (!(await appleReady())) return null;
+    const mk = window.mapkit;
+    const r = await Promise.race([
+      new mk.Geocoder({ language: "en" }).reverseLookup(new mk.Coordinate(lat, lng)),
+      new Promise((_, no) => setTimeout(() => no(new Error("slow")), 5000)),
+    ]);
+    const p = r && r.results && r.results[0];
+    if (!p || !p.administrativeArea) return null;
+    return { display_name: p.formattedAddress || "", address: {
+      house_number: p.subThoroughfare || "", road: p.thoroughfare || "",
+      neighbourhood: p.subLocality || (p.dependentLocalities || [])[0] || "",
+      city: p.locality || "", state: p.administrativeArea } };
+  } catch (e) { return null; }
+}
+async function addressAt(lat, lng) {
+  let j = null, bad = null;
+  try {
+    const r = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`,
+      { headers: { "Accept-Language": "en" } });
+    if (!r.ok) throw new Error("address lookup " + r.status);
+    j = await r.json();
+  } catch (e) { bad = e; }
+  if (j && j.address && j.address.road) return j;
+  const a = await appleAddress(lat, lng);
+  if (j && j.address) {
+    if (a && a.address.road) j.address.road = a.address.road;
+    return j;
+  }
+  if (a) return a;
+  if (bad) throw bad;
+  return j;
 }
 
 /* ══ being told something happened ═══════════════════
